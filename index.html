@@ -2269,18 +2269,57 @@
 
     function randomizeGenIdentity() {
       playSfx('type');
-      const samples = [
-        { name: 'Kowalski, Victor', code: 'FALCÃO' },
-        { name: 'Reyes, Sofia', code: 'SPECTRE' },
-        { name: 'Holloway, Arthur', code: 'CORUJA' },
-        { name: 'Chen, Mei-Ling', code: 'ECO' },
-        { name: 'Thorne, Caleb', code: 'LOBO' },
-        { name: 'Moreau, Claire', code: 'SOMBRA' },
-        { name: 'Sato, Kenji', code: 'RADAR' }
+      const namesPool = [
+        'Kowalski, Victor', 'Reyes, Sofia', 'Holloway, Arthur', 'Chen, Mei-Ling',
+        'Thorne, Caleb', 'Moreau, Claire', 'Sato, Kenji', 'Mercer, Elena',
+        'Vance, Marcus', 'Delgado, Mateo', 'Okafor, Amara', 'Lindqvist, Henrik',
+        'al-Mansoor, Tariq', 'Gallagher, Nora', 'Petrov, Alexei', 'Castillo, Valeria',
+        'Whitaker, Julian', 'Nakamura, Haruka', 'Keller, Hannah', 'Beaumont, Luc',
+        'Silva, Rafael', 'Vargas, Camila', 'Sterling, Evelyn', 'Bauer, Lukas',
+        'Park, Ji-Hoon', 'Sinclair, Alistair', 'Rostova, Natalya', 'Mendoza, Diego',
+        'Cross, Donovan', 'Fontaine, Camille'
       ];
-      const pick = samples[Math.floor(Math.random() * samples.length)];
-      document.getElementById('genNameInput').value = pick.name;
-      document.getElementById('genCodenameInput').value = pick.code;
+      const codenamesPool = [
+        'FALCÃO', 'SPECTRE', 'CORUJA', 'ECO', 'LOBO',
+        'SOMBRA', 'RADAR', 'CORVO', 'ESPECTRO', 'SENTINELA',
+        'FANTASMA', 'VÍBORA', 'CHACAL', 'ORÁCULO', 'BÚSSOLA',
+        'CINZA', 'ABISMO', 'FÊNIX', 'NÊMESIS', 'VÉRTICE',
+        'CÉRBERO', 'MORTALHA', 'ECLIPSE', 'MERCÚRIO', 'TITÃ',
+        'ARCANO', 'PÊNDULO', 'SÍLEX', 'MIRAGEM', 'ALBATROZ'
+      ];
+      const motivationsPool = [
+        'Impedir que o Não-Natural alcance civis inocentes',
+        'Descobrir o que realmente aconteceu com meu antigo parceiro',
+        'Proteger minha família da verdade sombria que testemunhei',
+        'Manter a ordem acima do caos, custe o que custar',
+        'Provar que a ciência e a razão ainda podem conter o horror',
+        'Cumprir meu juramento de defender o país contra ameaças ocultas',
+        'Redimir um erro do passado que custou vidas inocentes',
+        'Catalogar cada anomalia antes que a humanidade seja extinta',
+        'Garantir que nenhum inocente passe pelo trauma que sofri',
+        'Sobreviver à próxima operação para voltar para casa inteiro',
+        'Desmascarar cultos infiltrados nas instituições públicas',
+        'Conter vazamentos biológicos e químicos antes que se espalhem',
+        'Honrar a memória da equipe perdida na última missão',
+        'Manter minha humanidade intacta mesmo diante do indescritível',
+        'Impedir que armas ou artefatos anômalos caiam em mãos erradas',
+        'Encontrar uma cura ou antídoto para a contaminação não-natural',
+        'Salvar as pessoas que amo, mesmo tendo que mentir para elas',
+        'Investigar desaparecimentos inexplicáveis sem deixar rastros',
+        'Sustentar a linha de frente silenciosa para que o mundo durma em paz',
+        'Destruir qualquer vestígio do Não-Natural antes que se multiplique',
+        'Provar meu valor após ser desacreditado pela agência oficial',
+        'Quebrar o ciclo de segredos que assombra minha própria família',
+        'Garantir que a verdade nunca destrua a sanidade dos meus vínculos',
+        'Controlar o medo através da disciplina tática e do dever',
+        'Encerrar o caso arquivado que me trouxe até a Delta Green'
+      ];
+      const pickName = namesPool[Math.floor(Math.random() * namesPool.length)];
+      const pickCode = codenamesPool[Math.floor(Math.random() * codenamesPool.length)];
+      const pickMotivation = motivationsPool[Math.floor(Math.random() * motivationsPool.length)];
+      document.getElementById('genNameInput').value = pickName;
+      document.getElementById('genCodenameInput').value = pickCode;
+      document.getElementById('genMotivationInput').value = pickMotivation;
     }
 
     function rollGenStats4d6() {
