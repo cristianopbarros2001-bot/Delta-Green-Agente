@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DELTA GREEN // FORMULÁRIO D-112 — DOSSIÊ DE AGENTE</title>
+  <title>DELTA GREEN // OPERAÇÃO CRUZEIRO — FORMULÁRIO BR-112</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -174,11 +174,11 @@
         <div>
           <div class="flex flex-wrap items-center gap-2">
             <h1 class="font-typewriter text-base sm:text-lg lg:text-xl tracking-wider text-white uppercase">
-              DELTA GREEN // FORMULÁRIO D-112 — DOSSIÊ DE AGENTE
+              DELTA GREEN // OPERAÇÃO CRUZEIRO — FORMULÁRIO BR-112
             </h1>
             <span class="hidden xl:inline-block stamp-classified text-[10px] font-bold">ULTRA-SECRETO // AUTORIZAÇÃO ÔMEGA</span>
           </div>
-          <p class="text-[11px] font-mono text-gray-400">ARQUIVO OPERACIONAL DE CAMPO // CONTENÇÃO DO NÃO-NATURAL</p>
+          <p class="text-[11px] font-mono text-gray-400">CÉLULA SUL-AMERICANA (ABIN / PF / GSI) // CONTENÇÃO DO NÃO-NATURAL</p>
         </div>
       </div>
 
@@ -254,7 +254,7 @@
                   <span class="block text-[10px] font-mono text-gray-500 uppercase">SEM RETRATO 3x4</span>
                 </div>
                 <div class="absolute bottom-0 inset-x-0 bg-crimson/90 text-white text-[9px] font-mono text-center py-0.5 tracking-widest uppercase">
-                  ARQUIVO D-112
+                  ARQUIVO BR-112
                 </div>
                 <label class="absolute inset-0 bg-black/80 opacity-0 group-hover:opacity-100 transition flex flex-col items-center justify-center cursor-pointer text-xs font-mono text-white p-2 text-center">
                   <span>📷 Anexar Foto</span>
@@ -268,7 +268,7 @@
             <div class="md:col-span-9 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
               <div class="sm:col-span-2">
                 <label class="block text-[11px] font-mono text-gray-400 uppercase mb-1">1. Nome Completo (Sobrenome, Nome)</label>
-                <input type="text" data-field="name" oninput="updateField('name', this.value)" placeholder="Ex: Mercer, Elena" class="dg-input w-full px-3 py-1.5 rounded text-sm font-bold" />
+                <input type="text" data-field="name" oninput="updateField('name', this.value)" placeholder="Ex: Vasconcelos, Helena" class="dg-input w-full px-3 py-1.5 rounded text-sm font-bold" />
               </div>
               <div>
                 <label class="block text-[11px] font-mono text-amberTerm uppercase mb-1">Codinome Operacional</label>
@@ -280,12 +280,12 @@
               </div>
               <div>
                 <label class="block text-[11px] font-mono text-gray-400 uppercase mb-1">3. Agência Empregadora</label>
-                <input type="text" data-field="employer" oninput="updateField('employer', this.value)" placeholder="Ex: FBI / CIA / CDC" class="dg-input w-full px-3 py-1.5 rounded text-sm" />
+                <input type="text" data-field="employer" oninput="updateField('employer', this.value)" placeholder="Ex: PF / ABIN / FIOCRUZ" class="dg-input w-full px-3 py-1.5 rounded text-sm" />
               </div>
               <div class="grid grid-cols-2 gap-2">
                 <div>
                   <label class="block text-[11px] font-mono text-gray-400 uppercase mb-1">4. Nacionalidade</label>
-                  <input type="text" data-field="nationality" oninput="updateField('nationality', this.value)" placeholder="EUA" class="dg-input w-full px-2.5 py-1.5 rounded text-sm" />
+                  <input type="text" data-field="nationality" oninput="updateField('nationality', this.value)" placeholder="Brasileira" class="dg-input w-full px-2.5 py-1.5 rounded text-sm" />
                 </div>
                 <div>
                   <label class="block text-[11px] font-mono text-gray-400 uppercase mb-1">5–6. Idade / Sexo</label>
@@ -294,7 +294,7 @@
               </div>
               <div class="sm:col-span-2 lg:col-span-3">
                 <label class="block text-[11px] font-mono text-gray-400 uppercase mb-1">7. Educação e Histórico Ocupacional</label>
-                <input type="text" data-field="education" oninput="updateField('education', this.value)" placeholder="Ex: Mestrado em Criminologia (Quantico); 6 anos na Divisão de Investigação Criminal" class="dg-input w-full px-3 py-1.5 rounded text-sm" />
+                <input type="text" data-field="education" oninput="updateField('education', this.value)" placeholder="Ex: Bacharel em Direito (USP); Academia Nacional de Polícia (ANP/PF)" class="dg-input w-full px-3 py-1.5 rounded text-sm" />
               </div>
             </div>
           </div>
@@ -663,18 +663,18 @@
               <div>
                 <label class="block font-mono text-[11px] text-gray-400 uppercase mb-1">Agência Empregadora / Cobertura</label>
                 <select id="genEmployerSelect" class="dg-input w-full px-3 py-2 rounded text-xs">
-                  <option value="FBI — Federal Bureau of Investigation">FBI — Federal Bureau of Investigation</option>
-                  <option value="DEA — Drug Enforcement Administration">DEA — Drug Enforcement Administration</option>
-                  <option value="ICE / HSI — Homeland Security Investigations">ICE / HSI — Homeland Security Investigations</option>
-                  <option value="USMS — U.S. Marshals Service">USMS — U.S. Marshals Service</option>
-                  <option value="CIA — Central Intelligence Agency (SAD / NCS)">CIA — Central Intelligence Agency</option>
-                  <option value="DOS — Departamento de Estado (DSS)">DOS — Departamento de Estado (DSS)</option>
-                  <option value="CDC — Centros de Controle e Prevenção de Doenças">CDC — Centros de Controle e Prevenção de Doenças</option>
-                  <option value="EPA — Agência de Proteção Ambiental (CID)">EPA — Agência de Proteção Ambiental</option>
-                  <option value="Exército / Comando de Operações Especiais (SOCOM)">Exército / Comando de Operações Especiais (SOCOM)</option>
-                  <option value="Marinha / Fuzileiros Navais / Força Aérea">Forças Armadas (USN / USMC / USAF)</option>
-                  <option value="Polícia Metropolitana / Força-Tarefa SWAT">Departamento de Polícia Local / SWAT</option>
-                  <option value="Consultor Civil / Universidade / Hospital">Consultor Civil / Instituição Privada</option>
+                  <option value="PF — Polícia Federal (DICOR / DIP / COT)">PF — Polícia Federal (DICOR / DIP / COT)</option>
+                  <option value="ABIN — Agência Brasileira de Inteligência">ABIN — Agência Brasileira de Inteligência</option>
+                  <option value="GSI — Gabinete de Segurança Institucional">GSI — Gabinete de Segurança Institucional</option>
+                  <option value="PRF — Polícia Rodoviária Federal (NOE / GRR)">PRF — Polícia Rodoviária Federal (NOE / GRR)</option>
+                  <option value="MRE — Ministério das Relações Exteriores (Itamaraty)">MRE — Ministério das Relações Exteriores (Itamaraty)</option>
+                  <option value="FIOCRUZ / ANVISA — Vigilância Epidemiológica">FIOCRUZ / ANVISA — Vigilância Epidemiológica</option>
+                  <option value="IBAMA / ICMBio — Fiscalização Ambiental (GEF)">IBAMA / ICMBio — Fiscalização Ambiental (GEF)</option>
+                  <option value="Exército Brasileiro — Comando de Operações Especiais (COpEsp)">Exército Brasileiro — Comando de Operações Especiais (COpEsp)</option>
+                  <option value="Marinha (GRUMEC / COMANF) / FAB (PARA-SAR)">Marinha (GRUMEC / COMANF) / FAB (PARA-SAR)</option>
+                  <option value="Polícia Civil (DEIC / DHPP / CORE) / PM (BOPE / ROTA)">Polícia Civil (DEIC / CORE) / Polícia Militar (BOPE)</option>
+                  <option value="IPHAN / FUNAI — Patrimônio Histórico e Povos Indígenas">IPHAN / FUNAI — Patrimônio Histórico e Povos Indígenas</option>
+                  <option value="Pesquisador Universitário (USP / Unicamp / Museu Nacional)">Pesquisador Universitário / Instituto Forense (IML)</option>
                 </select>
               </div>
             </div>
@@ -698,13 +698,13 @@
               <div>
                 <label class="block font-mono text-[11px] text-gray-400 uppercase mb-1">Nome Completo</label>
                 <div class="flex gap-1.5">
-                  <input type="text" id="genNameInput" value="Vance, Marcus" class="dg-input flex-1 px-2.5 py-1.5 rounded text-xs" />
+                  <input type="text" id="genNameInput" value="Vasconcelos, Henrique" class="dg-input flex-1 px-2.5 py-1.5 rounded text-xs" />
                   <button onclick="randomizeGenIdentity()" class="px-2.5 py-1.5 bg-dossierLight hover:bg-gray-800 border border-borderDark rounded font-mono text-xs text-gray-300" title="Gerar identidade aleatória">🎲</button>
                 </div>
               </div>
               <div>
                 <label class="block font-mono text-[11px] text-gray-400 uppercase mb-1">Codinome Operacional</label>
-                <input type="text" id="genCodenameInput" value="FALCÃO" class="dg-input w-full px-2.5 py-1.5 rounded text-xs font-bold text-amberTerm" />
+                <input type="text" id="genCodenameInput" value="HARPIA" class="dg-input w-full px-2.5 py-1.5 rounded text-xs font-bold text-amberTerm" />
               </div>
               <div>
                 <label class="block font-mono text-[11px] text-gray-400 uppercase mb-1">Motivação Inicial</label>
@@ -1058,76 +1058,76 @@
     const PROFESSIONS = [
       {
         id: 'agente_federal',
-        name: 'Agente Federal (FBI / DEA / ICE / USMS)',
+        name: 'Delegado / Agente da Polícia Federal (PF / PRF)',
         bonds: 3,
         skills: {
           armas_fogo: 50, atletismo: 50, burocracia: 40, conducao: 50, direito: 30,
           persuasao: 50, prontidao: 50, vigilancia: 40, artes_marciais: 40,
           contabilidade: 30, criminologia: 50
         },
-        gear: 'Distintivo Federal, Pistola Glock 19 (9mm), Colete Kevlar (Armadura 3), Algemas, Smartphone Seguro, Credencial de Acesso.'
+        gear: 'Distintivo da Polícia Federal, Pistola Glock G19 (9mm), Colete Balístico (Armadura 3), Algemas, Celular Funcional Criptografado.'
       },
       {
         id: 'operacoes_especiais',
-        name: 'Operador de Forças Especiais / Militar (SOCOM)',
+        name: 'Operador de Forças Especiais (COpEsp / GRUMEC / COT)',
         bonds: 2,
         skills: {
           armas_fogo: 60, armas_pesadas: 50, artes_marciais: 50, atletismo: 60,
           furtividade: 50, navegacao: 50, prontidao: 50, primeiros_socorros: 40,
           sobrevivencia: 50, esquiva: 50
         },
-        gear: 'Carabina M4A1, Pistola M9, Colete Balístico Pesado (Armadura 4), Óculos de Visão Noturna, Kit Médico de Combate.'
+        gear: 'Fuzil IMBEL IA2 5.56mm, Pistola Beretta M9 / Glock 17, Colete Tático Modular (Armadura 4), Monóculo NVG, Kit APH de Combate.'
       },
       {
         id: 'oficial_inteligencia',
-        name: 'Oficial de Inteligência / Analista (CIA / NSA)',
+        name: 'Oficial de Inteligência / Diplomata (ABIN / GSI / Itamaraty)',
         bonds: 3,
         skills: {
           burocracia: 40, lingua_estrangeira: 50, persuasao: 50, prontidao: 50,
           sigint: 40, vigilancia: 50, disfarce: 40, armas_fogo: 40, historia: 40
         },
-        gear: 'Passaporte Diplomático/Cobertura, Laptop Criptografado, Telefone Satélite, Pistola Compacta (9mm).'
+        gear: 'Credencial SISBIN / Passaporte Diplomático, Notebook Blindado, Comunicador Satelital, Pistola Compacta .380 / 9mm.'
       },
       {
         id: 'cientista_medico',
-        name: 'Cientista / Médico / Pesquisador (CDC / EPA)',
+        name: 'Perito Criminal / Pesquisador / Médico (FIOCRUZ / IBAMA / IML)',
         bonds: 3,
         skills: {
           biologia: 60, cirurgia: 50, farmacia: 50, medicina: 60,
           persuasao: 40, primeiros_socorros: 60, quimica: 50, ciencia: 60, burocracia: 40
         },
-        gear: 'Maleta Médica Completa, Traje Hazmat Nível B, Credencial CDC/EPA, Contador Geiger e Amostras.'
+        gear: 'Maleta Pericial / Médica, Traje NBQ Nível B, Credencial FIOCRUZ/IBAMA, Dosímetro de Radiação e Frascos de Coleta.'
       },
       {
         id: 'historiador_antropologo',
-        name: 'Historiador / Antropólogo / Arquivista',
+        name: 'Antropólogo / Historiador / Indigenista (IPHAN / FUNAI / Museu)',
         bonds: 4,
         skills: {
           antropologia: 50, burocracia: 40, historia: 60, lingua_estrangeira: 50,
           ocultismo: 40, persuasao: 40, arqueologia: 50
         },
-        gear: 'Gravador Digital, Câmera DSLR, Acesso a Arquivos Universitários e Restritos, Cadernos de Campo.'
+        gear: 'Gravador Digital, Câmera DSLR, Autorização de Acesso a Acervos Restritos e Terras Indígenas, Diários de Campo.'
       },
       {
         id: 'policial_swat',
-        name: 'Policial / Detetive de Homicídios / SWAT',
+        name: 'Investigador Civil / Operador Tático (DEIC / CORE / BOPE)',
         bonds: 3,
         skills: {
           armas_fogo: 50, artes_marciais: 40, atletismo: 50, burocracia: 30,
           conducao: 50, direito: 30, persuasao: 50, primeiros_socorros: 30,
           prontidao: 50, vigilancia: 40
         },
-        gear: 'Distintivo Policial, Pistola .40 S&W, Espingarda Calibre 12 no porta-malas, Colete Kevlar (Armadura 3).'
+        gear: 'Distintivo da Polícia Civil, Pistola Taurus TS9 / Glock .40, Espingarda CBC Pump Cal. 12 na viatura, Colete Balístico (Armadura 3).'
       },
       {
         id: 'jornalista_investigador',
-        name: 'Jornalista Investigativo / Especialista SIGINT',
+        name: 'Jornalista Investigativo / Especialista em Guerra Cibernética',
         bonds: 4,
         skills: {
           arte: 50, burocracia: 40, historia: 40, persuasao: 60,
           prontidao: 50, vigilancia: 40, sigint: 40, tecnologia: 40
         },
-        gear: 'Credencial de Imprensa, Gravador Oculto, Câmera Teleobjetiva, Workstation Portátil.'
+        gear: 'Credencial de Imprensa, Microgravador Oculto, Câmera Teleobjetiva, Estação Portátil com Conexão Tor/VPN.'
       }
     ];
 
@@ -1143,7 +1143,7 @@
     // =========================================================================
     // 3. STATE MANAGEMENT & LOCALSTORAGE
     // =========================================================================
-    const STORAGE_KEY = 'delta_green_agents_v2';
+    const STORAGE_KEY = 'delta_green_agents_br_v1';
     let savedAgents = [];
     let state = null;
 
@@ -1172,13 +1172,13 @@
 
       return {
         id: 'agent_' + Date.now(),
-        name: 'Mercer, Elena',
-        codename: 'CORVO',
-        profession: 'Agente Federal',
-        employer: 'FBI — Divisão de Investigação Criminal',
-        nationality: 'Norte-americana',
+        name: 'Vasconcelos, Helena',
+        codename: 'HARPIA',
+        profession: 'Delegada da Polícia Federal',
+        employer: 'PF — Diretoria de Investigação e Combate ao Crime Organizado (DICOR)',
+        nationality: 'Brasileira',
         ageSex: '34 / F',
-        education: 'Mestrado em Criminologia (Academia do FBI, Quantico)',
+        education: 'Direito (USP) e Formação na Academia Nacional de Polícia (ANP — Brasília)',
         photo: '',
         stats,
         statNotes: {
@@ -1201,24 +1201,24 @@
           helplessness: [false, false, false]
         },
         bonds: [
-          { id: 'b1', name: 'David Mercer (Irmão mais novo)', score: 11, damaged: false },
-          { id: 'b2', name: 'Agente Especial Marcus Cole (Parceiro)', score: 11, damaged: false },
-          { id: 'b3', name: 'Dra. Clara Vance (Mentora Acadêmica)', score: 11, damaged: false }
+          { id: 'b1', name: 'Lucas Vasconcelos (Irmão mais novo)', score: 11, damaged: false },
+          { id: 'b2', name: 'Agente Federal Rodrigo Peixoto (Parceiro)', score: 11, damaged: false },
+          { id: 'b3', name: 'Profa. Dra. Beatriz Nogueira (Mentora — USP)', score: 11, damaged: false }
         ],
         motivations: [
           { id: 'm1', text: 'Proteger civis inocentes do que espreita no escuro', isDisorder: false },
-          { id: 'm2', text: 'Descobrir a verdade sobre o desaparecimento da Equipe 4', isDisorder: false },
-          { id: 'm3', text: 'Manter a fachada de normalidade perante a família', isDisorder: false }
+          { id: 'm2', text: 'Descobrir o que aconteceu com a equipe desaparecida no Vale do Ribeira', isDisorder: false },
+          { id: 'm3', text: 'Manter a fachada de normalidade perante a família em Curitiba', isDisorder: false }
         ],
         skills,
         weapons: [
-          { id: 'w1', name: 'Glock 19 (9mm)', skillPct: 50, range: '20m', damage: '1d10', lethality: 0, ammo: '15/15' },
-          { id: 'w2', name: 'Espingarda Tática Cal. 12', skillPct: 50, range: '10m', damage: '2d8', lethality: 0, ammo: '6/6' },
-          { id: 'w3', name: 'Granada de Fragmentação M67', skillPct: 50, range: '20m', damage: '—', lethality: 15, ammo: '1' }
+          { id: 'w1', name: 'Glock G19 (9mm — Padrão PF)', skillPct: 50, range: '20m', damage: '1d10', lethality: 0, ammo: '15/15' },
+          { id: 'w2', name: 'Espingarda CBC Military 3.0 Cal. 12', skillPct: 50, range: '10m', damage: '2d8', lethality: 0, ammo: '7/7' },
+          { id: 'w3', name: 'Granada Defensiva M3 (Exército)', skillPct: 50, range: '20m', damage: '—', lethality: 15, ammo: '1' }
         ],
-        wounds: 'Nenhum ferimento ativo. Cicatriz antiga no ombro esquerdo (Operação NIGHTFALL).',
-        gear: 'Distintivo Federal, Colete Kevlar Oculto (Armadura 3), Lanterna Tática SureFire, Smartphone descartável, Kit Forense.',
-        notes: 'Recrutada pela Célula-M após incidente em Duluth. Contato via Caixa Postal 409.'
+        wounds: 'Nenhum ferimento ativo. Cicatriz antiga no ombro esquerdo (Operação SERRA DO MAR).',
+        gear: 'Distintivo da Polícia Federal, Colete Balístico Velado (Armadura 3), Lanterna Tática, Celular descartável, Kit Pericial.',
+        notes: 'Recrutada pela Célula-S após incidente na Serra do Mar. Contato via Caixa Postal 409 — Agência Central.'
       };
     }
 
@@ -2270,49 +2270,49 @@
     function randomizeGenIdentity() {
       playSfx('type');
       const namesPool = [
-        'Kowalski, Victor', 'Reyes, Sofia', 'Holloway, Arthur', 'Chen, Mei-Ling',
-        'Thorne, Caleb', 'Moreau, Claire', 'Sato, Kenji', 'Mercer, Elena',
-        'Vance, Marcus', 'Delgado, Mateo', 'Okafor, Amara', 'Lindqvist, Henrik',
-        'al-Mansoor, Tariq', 'Gallagher, Nora', 'Petrov, Alexei', 'Castillo, Valeria',
-        'Whitaker, Julian', 'Nakamura, Haruka', 'Keller, Hannah', 'Beaumont, Luc',
-        'Silva, Rafael', 'Vargas, Camila', 'Sterling, Evelyn', 'Bauer, Lukas',
-        'Park, Ji-Hoon', 'Sinclair, Alistair', 'Rostova, Natalya', 'Mendoza, Diego',
-        'Cross, Donovan', 'Fontaine, Camille'
+        'Vasconcelos, Henrique', 'Almeida, Beatriz', 'Nogueira, Tiago', 'Tavares, Mariana',
+        'Ferreira, Caio', 'Menezes, Camila', 'Cardoso, Rafael', 'Barros, Letícia',
+        'Montenegro, Gabriel', 'Siqueira, Juliana', 'Cavalcanti, Rodrigo', 'Pacheco, Fernanda',
+        'Bittencourt, Leonardo', 'Queiroz, Larissa', 'Ribeiro, Mateus', 'Castro, Gabriela',
+        'Braga, Felipe', 'Drummond, Clarice', 'Peixoto, Bruno', 'Moreira, Amanda',
+        'Rezende, Gustavo', 'Lacerda, Renata', 'Gomes, Eduardo', 'Sales, Patrícia',
+        'Moraes, André', 'Figueiredo, Natália', 'Duarte, Vinícius', 'Amaral, Carolina',
+        'Teixeira, Marcelo', 'Coutinho, Isabela'
       ];
       const codenamesPool = [
-        'FALCÃO', 'SPECTRE', 'CORUJA', 'ECO', 'LOBO',
-        'SOMBRA', 'RADAR', 'CORVO', 'ESPECTRO', 'SENTINELA',
-        'FANTASMA', 'VÍBORA', 'CHACAL', 'ORÁCULO', 'BÚSSOLA',
-        'CINZA', 'ABISMO', 'FÊNIX', 'NÊMESIS', 'VÉRTICE',
-        'CÉRBERO', 'MORTALHA', 'ECLIPSE', 'MERCÚRIO', 'TITÃ',
-        'ARCANO', 'PÊNDULO', 'SÍLEX', 'MIRAGEM', 'ALBATROZ'
+        'HARPIA', 'SUCURI', 'JAGUAR', 'CARCARÁ', 'GUARÁ',
+        'CORUJA', 'URUTU', 'CASCAVEL', 'ONÇA', 'GAVIÃO',
+        'ESPECTRO', 'SOMBRA', 'SENTINELA', 'RADAR', 'BÚSSOLA',
+        'CÉRBERO', 'MORTALHA', 'ECLIPSE', 'SÍLEX', 'VÉRTICE',
+        'ARCANO', 'CORVO', 'ORÁCULO', 'CINZA', 'ABISMO',
+        'TAPIR', 'ALBATROZ', 'QUATI', 'CAPIVARA', 'SERIEMA'
       ];
       const motivationsPool = [
         'Impedir que o Não-Natural alcance civis inocentes',
-        'Descobrir o que realmente aconteceu com meu antigo parceiro',
+        'Descobrir o que aconteceu com a equipe perdida na Serra do Mar',
         'Proteger minha família da verdade sombria que testemunhei',
         'Manter a ordem acima do caos, custe o que custar',
         'Provar que a ciência e a razão ainda podem conter o horror',
         'Cumprir meu juramento de defender o país contra ameaças ocultas',
-        'Redimir um erro do passado que custou vidas inocentes',
-        'Catalogar cada anomalia antes que a humanidade seja extinta',
+        'Redimir um erro operacional do passado que custou vidas',
+        'Catalogar cada anomalia antes que se espalhe pelo interior do país',
         'Garantir que nenhum inocente passe pelo trauma que sofri',
         'Sobreviver à próxima operação para voltar para casa inteiro',
-        'Desmascarar cultos infiltrados nas instituições públicas',
-        'Conter vazamentos biológicos e químicos antes que se espalhem',
-        'Honrar a memória da equipe perdida na última missão',
+        'Desmascarar seitas infiltradas nas instituições públicas',
+        'Conter vazamentos biológicos e químicos antes que atinjam os rios',
+        'Honrar a memória dos colegas caídos na última missão',
         'Manter minha humanidade intacta mesmo diante do indescritível',
-        'Impedir que armas ou artefatos anômalos caiam em mãos erradas',
-        'Encontrar uma cura ou antídoto para a contaminação não-natural',
-        'Salvar as pessoas que amo, mesmo tendo que mentir para elas',
-        'Investigar desaparecimentos inexplicáveis sem deixar rastros',
-        'Sustentar a linha de frente silenciosa para que o mundo durma em paz',
+        'Impedir que artefatos anômalos caiam nas mãos de facções ou milícias',
+        'Encontrar um antídoto para a contaminação não-natural',
+        'Salvar as pessoas que amo, mesmo tendo que mentir sobre meu trabalho',
+        'Investigar desaparecimentos inexplicáveis sem deixar rastros oficiais',
+        'Sustentar a linha de frente silenciosa para que o país durma em paz',
         'Destruir qualquer vestígio do Não-Natural antes que se multiplique',
-        'Provar meu valor após ser desacreditado pela agência oficial',
+        'Provar meu valor após ser afastado da investigação oficial',
         'Quebrar o ciclo de segredos que assombra minha própria família',
         'Garantir que a verdade nunca destrua a sanidade dos meus vínculos',
         'Controlar o medo através da disciplina tática e do dever',
-        'Encerrar o caso arquivado que me trouxe até a Delta Green'
+        'Encerrar o inquérito sigiloso que me trouxe até a Operação Cruzeiro'
       ];
       const pickName = namesPool[Math.floor(Math.random() * namesPool.length)];
       const pickCode = codenamesPool[Math.floor(Math.random() * codenamesPool.length)];
@@ -2426,7 +2426,7 @@
       const sanInit = (stats.POW * 5) - (pkg.isVeteran ? 5 : 0);
       const bp = sanInit - stats.POW;
 
-      const sampleRelations = ['Cônjuge / Parceiro(a)', 'Irmão / Irmã', 'Mentor / Oficial Superior', 'Amigo de Infância'];
+      const sampleRelations = ['Cônjuge / Companheiro(a)', 'Irmão / Irmã', 'Mentor / Delegado ou Oficial Superior', 'Amigo de Infância'];
       const bonds = [];
       for (let i = 0; i < prof.bonds; i++) {
         bonds.push({
@@ -2443,7 +2443,7 @@
         codename,
         profession: prof.name.split('(')[0].trim(),
         employer,
-        nationality: 'Norte-americana',
+        nationality: 'Brasileira',
         ageSex: `${28 + Math.floor(Math.random() * 16)} / —`,
         education: `Formação especializada — ${prof.name.split('(')[0].trim()}`,
         photo: '',
@@ -2476,7 +2476,7 @@
         ],
         skills,
         weapons: [
-          { id: 'w1', name: 'Pistola de Serviço (9mm)', skillPct: skills.find(s => s.id === 'armas_fogo')?.value || 20, range: '20m', damage: '1d10', lethality: 0, ammo: '15/15' }
+          { id: 'w1', name: 'Pistola Glock G19 / Taurus TS9 (9mm)', skillPct: skills.find(s => s.id === 'armas_fogo')?.value || 20, range: '20m', damage: '1d10', lethality: 0, ammo: '15/15' }
         ],
         wounds: 'Sem ferimentos registrados.',
         gear: prof.gear,
@@ -2554,27 +2554,27 @@
       `,
       agencies: `
         <div class="space-y-3 font-mono text-xs">
-          <h3 class="font-typewriter text-base text-amberTerm uppercase">5. AGÊNCIAS FEDERAIS & FERRAMENTAS DE TRABALHO</h3>
+          <h3 class="font-typewriter text-base text-amberTerm uppercase">5. AGÊNCIAS BRASILEIRAS & FERRAMENTAS DE TRABALHO</h3>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-gray-300">
             <div class="bg-dossierLight border border-borderDark p-2.5 rounded">
-              <strong class="text-white">FBI (Federal Bureau of Investigation)</strong>
-              <p class="mt-1">Jurisdição federal ampla em crimes interestaduais, terrorismo e contrainteligência. Ferramentas: mandados federais, laboratórios forenses de Quantico e bancos de dados criminais.</p>
+              <strong class="text-white">PF (Polícia Federal) & PRF</strong>
+              <p class="mt-1"><strong>PF (DICOR / DIP / COT):</strong> Crimes interestaduais, fronteiras, contrainteligência e perícia criminal (INC/Brasília). <strong>PRF (NOE / GRR):</strong> Interdição de rodovias federais e escolta tática.</p>
             </div>
             <div class="bg-dossierLight border border-borderDark p-2.5 rounded">
-              <strong class="text-white">DEA, ICE/HSI & USMS</strong>
-              <p class="mt-1"><strong>DEA:</strong> Narcotráfico e cartéis. <strong>ICE/HSI:</strong> Alfândega, fronteiras e contrabando internacional. <strong>USMS:</strong> Captura de fugitivos federais e proteção a testemunhas.</p>
+              <strong class="text-white">ABIN, GSI & Itamaraty (MRE)</strong>
+              <p class="mt-1"><strong>ABIN / GSI:</strong> Inteligência de Estado, análise de ameaças ocultas e credenciais SISBIN. <strong>MRE:</strong> Passaportes diplomáticos, adidos e operações na América do Sul.</p>
             </div>
             <div class="bg-dossierLight border border-borderDark p-2.5 rounded">
-              <strong class="text-white">CIA & Departamento de Estado (DOS/DSS)</strong>
-              <p class="mt-1"><strong>CIA:</strong> Inteligência externa e operações clandestinas (SAD). <strong>DSS:</strong> Segurança Diplomática em embaixadas e operações no exterior.</p>
+              <strong class="text-white">FIOCRUZ, ANVISA & IML</strong>
+              <p class="mt-1"><strong>FIOCRUZ / ANVISA:</strong> Quarentenas sanitárias, investigação de surtos biológicos, toxinas e patógenos anômalos. <strong>IML:</strong> Necropsia forense e cadeias de custódia.</p>
             </div>
             <div class="bg-dossierLight border border-borderDark p-2.5 rounded">
-              <strong class="text-white">CDC & EPA (Segurança Pública)</strong>
-              <p class="mt-1"><strong>CDC:</strong> Quarentenas, surtos biológicos e patógenos anômalos. <strong>EPA (CID):</strong> Crimes ambientais, contaminação tóxica e áreas isoladas.</p>
+              <strong class="text-white">IBAMA, ICMBio, FUNAI & IPHAN</strong>
+              <p class="mt-1"><strong>IBAMA / ICMBio:</strong> Desastres ambientais, contaminação e acesso a reservas fechadas. <strong>FUNAI / IPHAN:</strong> Terras indígenas, sítios arqueológicos e patrimônio histórico.</p>
             </div>
             <div class="bg-dossierLight border border-borderDark p-2.5 rounded md:col-span-2">
-              <strong class="text-white">Departamento de Defesa (Exército, Marinha, Fuzileiros, Força Aérea & SOCOM)</strong>
-              <p class="mt-1">Operadores de elite, inteligência militar, vigilância por satélite e poder de fogo pesado para ameaças que exigem contenção militar.</p>
+              <strong class="text-white">Forças Armadas (COpEsp, GRUMEC, COMANF, PARA-SAR) & Polícias Estaduais (CORE / BOPE)</strong>
+              <p class="mt-1">Operadores de operações especiais, reconhecimento em selva/montanha, inteligência militar (CIE/CIM/CIAer) e poder de fogo pesado para contenção armada.</p>
             </div>
           </div>
         </div>
@@ -2669,7 +2669,7 @@
       const dl = document.createElement('a');
       dl.setAttribute('href', dataStr);
       const safeName = (state.codename || state.name || 'agente_dg').replace(/[^a-z0-9]/gi, '_').toLowerCase();
-      dl.setAttribute('download', `dossie_d112_${safeName}.json`);
+      dl.setAttribute('download', `dossie_br112_${safeName}.json`);
       document.body.appendChild(dl);
       dl.click();
       dl.remove();
