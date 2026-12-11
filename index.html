@@ -1,0 +1,2700 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DELTA GREEN // FORMULÁRIO D-112 — DOSSIÊ DE AGENTE</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700;800&family=Share+Tech+Mono&family=Special+Elite&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            void: '#070807',
+            dossier: '#0d0f0d',
+            dossierPaper: '#131512',
+            dossierLight: '#181b17',
+            crimson: '#b81d24',
+            crimsonGlow: '#ef233c',
+            phosphor: '#33ff66',
+            amberTerm: '#ffb703',
+            ash: '#9ca3af',
+            bone: '#e5e7eb',
+            borderDark: '#262b25'
+          },
+          fontFamily: {
+            typewriter: ['"Special Elite"', '"Courier Prime"', 'monospace'],
+            mono: ['"Courier Prime"', '"Share Tech Mono"', 'monospace'],
+            tech: ['"Share Tech Mono"', 'monospace'],
+            sans: ['"Inter"', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --bg-void: #070807;
+      --bg-panel: #0e100e;
+      --accent-crimson: #b81d24;
+      --accent-phosphor: #33ff66;
+      --accent-amber: #ffb703;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--bg-void);
+      color: #e2e8e2;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(184, 29, 36, 0.11) 0%, transparent 45%),
+        radial-gradient(circle at 88% 85%, rgba(51, 255, 102, 0.04) 0%, transparent 50%),
+        repeating-linear-gradient(0deg, rgba(255,255,255,0.014) 0px, rgba(255,255,255,0.014) 1px, transparent 1px, transparent 3px);
+    }
+
+    /* Subtle CRT Scanlines & Vignette */
+    .crt-overlay {
+      pointer-events: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9998;
+      background:
+        linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%),
+        radial-gradient(circle, rgba(0,0,0,0) 62%, rgba(0,0,0,0.68) 100%);
+      background-size: 100% 3px, 100% 100%;
+    }
+
+    /* Distressed Cold War Dossier Panel */
+    .dossier-card {
+      background: linear-gradient(180deg, #121411 0%, #0b0d0b 100%);
+      border: 1px solid #262b25;
+      box-shadow: 0 12px 32px -10px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+      position: relative;
+    }
+
+    .dossier-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(184, 29, 36, 0.75), transparent);
+      opacity: 0.75;
+    }
+
+    /* Confidential Stamp */
+    .stamp-classified {
+      font-family: 'Special Elite', monospace;
+      color: rgba(210, 35, 42, 0.92);
+      border: 2px solid rgba(210, 35, 42, 0.9);
+      padding: 2px 10px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      transform: rotate(-2.5deg);
+      box-shadow: inset 0 0 8px rgba(184, 29, 36, 0.3);
+      text-shadow: 0 0 6px rgba(184, 29, 36, 0.4);
+    }
+
+    /* Inputs & Form controls */
+    .dg-input {
+      background-color: #080a08;
+      border: 1px solid #2a3029;
+      color: #f1f5f1;
+      font-family: 'Courier Prime', monospace;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .dg-input:focus {
+      outline: none;
+      border-color: #b81d24;
+      box-shadow: 0 0 0 2px rgba(184, 29, 36, 0.25);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #070807;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2a3029;
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #b81d24;
+    }
+
+    @keyframes pulseCrimson {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(239, 35, 60, 0.55); }
+      50% { box-shadow: 0 0 16px 3px rgba(239, 35, 60, 0.85); }
+    }
+    .critical-alert-pulse {
+      animation: pulseCrimson 1.8s infinite;
+      border-color: #ef233c !important;
+    }
+
+    @keyframes glitchFlash {
+      0% { opacity: 1; transform: translateX(0); }
+      25% { opacity: 0.82; transform: translateX(-2px); }
+      50% { opacity: 1; transform: translateX(2px); }
+      100% { opacity: 1; transform: translateX(0); }
+    }
+    .roll-flash {
+      animation: glitchFlash 0.22s ease-out;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-crimson selection:text-white">
+  <div class="crt-overlay"></div>
+
+  <!-- ===================================================================== -->
+  <!-- TOP CLASSIFIED HEADER BAR & GLOBAL CONTROLS                           -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-[#080a08]/95 backdrop-blur-md border-b border-borderDark px-3 sm:px-6 py-2.5">
+    <div class="max-w-[1640px] mx-auto flex flex-wrap items-center justify-between gap-3">
+      
+      <!-- Brand / Triangle Emblem -->
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded bg-black border border-crimson/80 flex items-center justify-center relative shadow-[0_0_16px_rgba(184,29,36,0.35)] shrink-0">
+          <svg viewBox="0 0 100 100" class="w-7 h-7 stroke-phosphor fill-none" stroke-width="6">
+            <polygon points="50,12 90,84 10,84" />
+            <circle cx="50" cy="58" r="7" class="fill-crimson stroke-none" />
+          </svg>
+        </div>
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <h1 class="font-typewriter text-base sm:text-lg lg:text-xl tracking-wider text-white uppercase">
+              DELTA GREEN // FORMULÁRIO D-112 — DOSSIÊ DE AGENTE
+            </h1>
+            <span class="hidden xl:inline-block stamp-classified text-[10px] font-bold">ULTRA-SECRETO // AUTORIZAÇÃO ÔMEGA</span>
+          </div>
+          <p class="text-[11px] font-mono text-gray-400">ARQUIVO OPERACIONAL DE CAMPO // CONTENÇÃO DO NÃO-NATURAL</p>
+        </div>
+      </div>
+
+      <!-- Global Controls: Audio, JSON Backup & Roster -->
+      <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+        <button id="audioToggleBtn" onclick="toggleAudio()" title="Alternar Áudio Tátil (Máquina de Escrever / Carimbo / Dados)" class="px-2.5 py-1.5 rounded bg-black border border-phosphor/50 hover:border-phosphor text-phosphor font-mono text-xs font-bold transition flex items-center gap-1">
+          🔊 SOM: ON
+        </button>
+        <button onclick="exportAgentJSON()" title="Exportar backup portátil do Agente em JSON" class="px-2.5 py-1.5 rounded bg-dossierLight hover:bg-[#1f241e] text-gray-200 border border-borderDark font-mono text-xs uppercase tracking-wider transition">
+          ⬇ Exportar .JSON
+        </button>
+        <label title="Importar arquivo JSON de Agente" class="px-2.5 py-1.5 rounded bg-dossierLight hover:bg-[#1f241e] text-gray-200 border border-borderDark font-mono text-xs uppercase tracking-wider transition cursor-pointer">
+          ⬆ Importar .JSON
+          <input type="file" accept=".json" onchange="importAgentJSON(event)" class="hidden" />
+        </label>
+        <button onclick="openRosterModal()" class="px-2.5 py-1.5 rounded bg-dossierLight hover:bg-[#1f241e] text-amberTerm border border-amberTerm/40 font-mono text-xs uppercase tracking-wider transition">
+          🗂️ Dossiês (<span id="savedCountBadge">1</span>)
+        </button>
+      </div>
+    </div>
+
+    <!-- PRIMARY NAVIGATION TABS -->
+    <nav class="max-w-[1640px] mx-auto mt-2.5 pt-2 border-t border-borderDark/70 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex flex-wrap gap-1.5 sm:gap-2 font-mono text-xs">
+        <button onclick="switchMainTab('dossier')" id="mainTabBtn_dossier" class="px-3.5 py-1.5 rounded bg-crimson text-white font-bold uppercase tracking-wider shadow shadow-crimson/30 transition">
+          1. Dossiê & Combate
+        </button>
+        <button onclick="switchMainTab('generator')" id="mainTabBtn_generator" class="px-3.5 py-1.5 rounded bg-dossierLight hover:bg-gray-800 text-gray-300 border border-borderDark uppercase tracking-wider transition">
+          2. Gerador de Agente
+        </button>
+        <button onclick="switchMainTab('appendices')" id="mainTabBtn_appendices" class="px-3.5 py-1.5 rounded bg-dossierLight hover:bg-gray-800 text-gray-300 border border-borderDark uppercase tracking-wider transition">
+          3. Apêndices Técnicos
+        </button>
+      </div>
+      <div class="text-[11px] font-mono text-gray-500 hidden sm:block">
+        SALVAMENTO AUTOMÁTICO ATIVO // <span class="text-crimsonGlow">DESTRUA APÓS LEITURA</span>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN WORKSPACE GRID (LEFT: ACTIVE TAB CONTENT | RIGHT: CO-OP TERMINAL)-->
+  <!-- ===================================================================== -->
+  <main class="flex-1 max-w-[1640px] w-full mx-auto p-3 sm:p-5 grid grid-cols-1 xl:grid-cols-12 gap-5">
+    
+    <!-- LEFT/CENTER COLUMN: 8 COLS -->
+    <div class="xl:col-span-8">
+
+      <!-- ================================================================= -->
+      <!-- TAB 1: DOSSIÊ & COMBATE                                           -->
+      <!-- ================================================================= -->
+      <section id="tabPanel_dossier" class="space-y-5">
+
+        <!-- BLOCK 01: DADOS PESSOAIS & RETRATO 3x4 -->
+        <div class="dossier-card rounded-lg p-4 sm:p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-borderDark pb-2.5 mb-4">
+            <div class="flex items-center gap-2">
+              <span class="bg-crimson text-white font-mono text-xs font-bold px-2 py-0.5 rounded-sm">01</span>
+              <h2 class="font-typewriter text-base sm:text-lg tracking-wider text-white uppercase">IDENTIFICAÇÃO & COBERTURA OFICIAL</h2>
+            </div>
+            <span class="text-[11px] font-mono text-crimsonGlow">COMPARTIMENTAÇÃO DE INFORMAÇÃO OBRIGATÓRIA</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+            <!-- Photo 3x4 Slot -->
+            <div class="md:col-span-3 flex flex-col items-center">
+              <div class="w-32 h-40 sm:w-36 sm:h-44 rounded bg-black border-2 border-dashed border-gray-700 relative overflow-hidden group flex items-center justify-center shadow-inner">
+                <img id="agentPhotoImg" src="" alt="Retrato do Agente" class="w-full h-full object-cover grayscale contrast-125 brightness-90 hidden" />
+                <div id="agentPhotoPlaceholder" class="text-center p-2">
+                  <svg class="w-10 h-10 mx-auto text-gray-600 mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                  </svg>
+                  <span class="block text-[10px] font-mono text-gray-500 uppercase">SEM RETRATO 3x4</span>
+                </div>
+                <div class="absolute bottom-0 inset-x-0 bg-crimson/90 text-white text-[9px] font-mono text-center py-0.5 tracking-widest uppercase">
+                  ARQUIVO D-112
+                </div>
+                <label class="absolute inset-0 bg-black/80 opacity-0 group-hover:opacity-100 transition flex flex-col items-center justify-center cursor-pointer text-xs font-mono text-white p-2 text-center">
+                  <span>📷 Anexar Foto</span>
+                  <input type="file" accept="image/*" onchange="handlePhotoUpload(event)" class="hidden" />
+                </label>
+              </div>
+              <button onclick="clearPhoto()" class="mt-1.5 text-[10px] font-mono text-gray-500 hover:text-crimson transition">Remover Foto</button>
+            </div>
+
+            <!-- Personal Fields -->
+            <div class="md:col-span-9 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              <div class="sm:col-span-2">
+                <label class="block text-[11px] font-mono text-gray-400 uppercase mb-1">1. Nome Completo (Sobrenome, Nome)</label>
+                <input type="text" data-field="name" oninput="updateField('name', this.value)" placeholder="Ex: Mercer, Elena" class="dg-input w-full px-3 py-1.5 rounded text-sm font-bold" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-mono text-amberTerm uppercase mb-1">Codinome Operacional</label>
+                <input type="text" data-field="codename" oninput="updateField('codename', this.value)" placeholder="Ex: CORVO" class="dg-input w-full px-3 py-1.5 rounded text-sm font-bold text-amberTerm" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-mono text-gray-400 uppercase mb-1">2. Profissão</label>
+                <input type="text" data-field="profession" oninput="updateField('profession', this.value)" placeholder="Ex: Agente Federal" class="dg-input w-full px-3 py-1.5 rounded text-sm" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-mono text-gray-400 uppercase mb-1">3. Agência Empregadora</label>
+                <input type="text" data-field="employer" oninput="updateField('employer', this.value)" placeholder="Ex: FBI / CIA / CDC" class="dg-input w-full px-3 py-1.5 rounded text-sm" />
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="block text-[11px] font-mono text-gray-400 uppercase mb-1">4. Nacionalidade</label>
+                  <input type="text" data-field="nationality" oninput="updateField('nationality', this.value)" placeholder="EUA" class="dg-input w-full px-2.5 py-1.5 rounded text-sm" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-mono text-gray-400 uppercase mb-1">5–6. Idade / Sexo</label>
+                  <input type="text" data-field="ageSex" oninput="updateField('ageSex', this.value)" placeholder="34 / F" class="dg-input w-full px-2.5 py-1.5 rounded text-sm" />
+                </div>
+              </div>
+              <div class="sm:col-span-2 lg:col-span-3">
+                <label class="block text-[11px] font-mono text-gray-400 uppercase mb-1">7. Educação e Histórico Ocupacional</label>
+                <input type="text" data-field="education" oninput="updateField('education', this.value)" placeholder="Ex: Mestrado em Criminologia (Quantico); 6 anos na Divisão de Investigação Criminal" class="dg-input w-full px-3 py-1.5 rounded text-sm" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- BLOCK 02 & 03: DADOS ESTATÍSTICOS & ATRIBUTOS DERIVADOS -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          
+          <!-- 8. Dados Estatísticos -->
+          <div class="lg:col-span-7 dossier-card rounded-lg p-4 sm:p-5">
+            <div class="flex items-center justify-between border-b border-borderDark pb-2.5 mb-3">
+              <div class="flex items-center gap-2">
+                <span class="bg-crimson text-white font-mono text-xs font-bold px-2 py-0.5 rounded-sm">02</span>
+                <h2 class="font-typewriter text-base tracking-wider text-white uppercase">8. DADOS ESTATÍSTICOS (3–18)</h2>
+              </div>
+              <span class="text-[11px] font-mono text-phosphor">CLIQUE EM x5% PARA ROLAR</span>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-borderDark text-[11px] font-mono text-gray-400 uppercase">
+                    <th class="py-1.5 px-2">Atributo</th>
+                    <th class="py-1.5 px-2 text-center w-20">Nota</th>
+                    <th class="py-1.5 px-2 text-center w-24">Teste x5%</th>
+                    <th class="py-1.5 px-2">Características Distintivas (≤8 ou ≥13)</th>
+                  </tr>
+                </thead>
+                <tbody id="statsTableBody" class="divide-y divide-borderDark/60 text-sm">
+                  <!-- Populated by JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- 9. Atributos Derivados (PV, PVO, SAN, PR) -->
+          <div class="lg:col-span-5 dossier-card rounded-lg p-4 sm:p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between border-b border-borderDark pb-2.5 mb-3">
+                <div class="flex items-center gap-2">
+                  <span class="bg-crimson text-white font-mono text-xs font-bold px-2 py-0.5 rounded-sm">03</span>
+                  <h2 class="font-typewriter text-base tracking-wider text-white uppercase">9. ATRIBUTOS DERIVADOS</h2>
+                </div>
+                <button onclick="recalcDerived(true)" title="Recalcular Máximos/Iniciais pelos Atributos" class="text-[10px] font-mono text-gray-400 hover:text-phosphor underline">Recalcular Base</button>
+              </div>
+
+              <div class="space-y-3">
+                <!-- Pontos de Vida (PV) -->
+                <div id="hpBox" class="bg-black/60 border border-borderDark rounded p-2.5 flex items-center justify-between transition">
+                  <div>
+                    <div class="font-mono text-xs font-bold text-white uppercase">Pontos de Vida (PV)</div>
+                    <div class="text-[10px] font-mono text-gray-400">ceil((FOR + CON) ÷ 2) | ≤2 = Inconsciente</div>
+                  </div>
+                  <div class="flex items-center gap-1.5">
+                    <input type="number" id="hpCurrent" onchange="updateDerived('hpCurrent', this.value)" class="dg-input w-14 text-center py-1 rounded font-bold text-base text-white" />
+                    <span class="text-gray-500 font-mono">/</span>
+                    <input type="number" id="hpMax" onchange="updateDerived('hpMax', this.value)" class="dg-input w-14 text-center py-1 rounded text-sm text-gray-400" />
+                  </div>
+                </div>
+
+                <!-- Pontos de Vontade (PVO) -->
+                <div class="bg-black/60 border border-borderDark rounded p-2.5 flex items-center justify-between">
+                  <div>
+                    <div class="font-mono text-xs font-bold text-amberTerm uppercase">Pontos de Vontade (PVO)</div>
+                    <div class="text-[10px] font-mono text-gray-400">Igual a POD (0 PVO = Colapso Emocional)</div>
+                  </div>
+                  <div class="flex items-center gap-1.5">
+                    <input type="number" id="wpCurrent" onchange="updateDerived('wpCurrent', this.value)" class="dg-input w-14 text-center py-1 rounded font-bold text-base text-amberTerm" />
+                    <span class="text-gray-500 font-mono">/</span>
+                    <input type="number" id="wpMax" onchange="updateDerived('wpMax', this.value)" class="dg-input w-14 text-center py-1 rounded text-sm text-gray-400" />
+                  </div>
+                </div>
+
+                <!-- Pontos de Sanidade (SAN) -->
+                <div id="sanBox" class="bg-black/80 border border-crimson/50 rounded p-3 space-y-2 transition">
+                  <div class="flex items-center justify-between">
+                    <div>
+                      <div class="font-mono text-xs font-bold text-crimsonGlow uppercase flex items-center gap-1.5">
+                        <span>Sanidade (SAN)</span>
+                        <button onclick="rollSkillOrStat('Teste de Sanidade (SAN)', state.derived.sanCurrent)" class="px-1.5 py-0.5 bg-crimson hover:bg-crimsonGlow text-white rounded text-[10px] font-bold">🎲 TESTAR</button>
+                      </div>
+                      <div class="text-[10px] font-mono text-gray-400">Inicial: POD×5 | Máx: 99 − Não-Natural (<span id="sanMaxDisplay">99</span>)</div>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                      <input type="number" id="sanCurrent" onchange="updateDerived('sanCurrent', this.value)" class="dg-input w-16 text-center py-1 rounded font-bold text-lg text-crimsonGlow" />
+                    </div>
+                  </div>
+
+                  <!-- Ponto de Ruptura -->
+                  <div class="pt-2 border-t border-borderDark flex items-center justify-between">
+                    <div>
+                      <span class="font-mono text-xs font-bold text-gray-200 uppercase">Ponto de Ruptura (PR):</span>
+                      <span class="block text-[10px] font-mono text-gray-400">SAN Inicial − POD (Gera Distúrbio ao atingir)</span>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                      <input type="number" id="breakingPoint" onchange="updateDerived('breakingPoint', this.value)" class="dg-input w-14 text-center py-1 rounded font-bold text-sm text-white" />
+                      <button onclick="triggerNewBreakingPoint()" title="Recalcular novo Ponto de Ruptura (SAN Atual - POD)" class="px-2 py-1 bg-dossierLight hover:bg-crimson text-gray-300 hover:text-white border border-borderDark rounded text-[10px] font-mono">Novo PR</button>
+                    </div>
+                  </div>
+                  <div id="breakingPointBanner" class="hidden bg-crimson/20 border border-crimson text-crimsonGlow text-[11px] font-mono p-2 rounded">
+                    ⚠️ <strong>PONTO DE RUPTURA ATINGIDO!</strong> O Agente ganha um Distúrbio permanente. Clique em "Novo PR" após registrar o distúrbio.
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Quick SAN Loss Buttons -->
+            <div class="mt-3 pt-2.5 border-t border-borderDark flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono">
+              <span class="text-gray-400">Ajuste Rápido SAN:</span>
+              <div class="flex gap-1">
+                <button onclick="adjustSan(-1)" class="px-2 py-1 bg-black hover:bg-crimson text-gray-300 hover:text-white border border-borderDark rounded">-1</button>
+                <button onclick="adjustSan(-2)" class="px-2 py-1 bg-black hover:bg-crimson text-gray-300 hover:text-white border border-borderDark rounded">-2</button>
+                <button onclick="adjustSan(-5)" class="px-2 py-1 bg-black hover:bg-crimson text-gray-300 hover:text-white border border-borderDark rounded" title="5+ de uma vez = Insanidade Temporária!">-5 (Insan.)</button>
+                <button onclick="adjustSan(1)" class="px-2 py-1 bg-black hover:bg-phosphor/20 text-phosphor border border-borderDark rounded">+1</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- BLOCK 04: TRILHA DE ADAPTAÇÃO AO TRAUMA (VIOLÊNCIA & DESADAPTAÇÃO) -->
+        <div class="dossier-card rounded-lg p-4 sm:p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-borderDark pb-2.5 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="bg-crimson text-white font-mono text-xs font-bold px-2 py-0.5 rounded-sm">04</span>
+              <h2 class="font-typewriter text-base tracking-wider text-white uppercase">10. TRILHA DE ADAPTAÇÃO AO TRAUMA</h2>
+            </div>
+            <span class="text-[11px] font-mono text-gray-400">Marque 1 caixa ao perder SAN (sem ficar insano) de cada fonte</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 font-mono text-xs">
+            <!-- Violência -->
+            <div class="bg-black/60 border border-borderDark rounded p-3 flex flex-col justify-between gap-2">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-white uppercase">Violência</span>
+                <div class="flex items-center gap-2">
+                  <label class="flex items-center gap-1 cursor-pointer">
+                    <input type="checkbox" id="adapt_violence_0" onchange="toggleAdaptation('violence', 0, this.checked)" class="accent-crimson w-4 h-4" />
+                  </label>
+                  <label class="flex items-center gap-1 cursor-pointer">
+                    <input type="checkbox" id="adapt_violence_1" onchange="toggleAdaptation('violence', 1, this.checked)" class="accent-crimson w-4 h-4" />
+                  </label>
+                  <label class="flex items-center gap-1 cursor-pointer">
+                    <input type="checkbox" id="adapt_violence_2" onchange="toggleAdaptation('violence', 2, this.checked)" class="accent-crimson w-4 h-4" />
+                  </label>
+                  <span id="adapt_violence_badge" class="ml-1 px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-dossierLight text-gray-500 border border-borderDark">
+                    NÃO ADAPTADO
+                  </span>
+                </div>
+              </div>
+              <p class="text-[11px] text-gray-400 leading-snug">
+                <strong>3/3 Adaptado:</strong> Imune a perdas de SAN por Violência comum, mas perde <strong>1d6 de CAR</strong> e o mesmo valor em um Vínculo (frieza brutal).
+              </p>
+            </div>
+
+            <!-- Desadaptação (Impotência) -->
+            <div class="bg-black/60 border border-borderDark rounded p-3 flex flex-col justify-between gap-2">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-white uppercase">Desadaptação (Impotência)</span>
+                <div class="flex items-center gap-2">
+                  <label class="flex items-center gap-1 cursor-pointer">
+                    <input type="checkbox" id="adapt_helplessness_0" onchange="toggleAdaptation('helplessness', 0, this.checked)" class="accent-amberTerm w-4 h-4" />
+                  </label>
+                  <label class="flex items-center gap-1 cursor-pointer">
+                    <input type="checkbox" id="adapt_helplessness_1" onchange="toggleAdaptation('helplessness', 1, this.checked)" class="accent-amberTerm w-4 h-4" />
+                  </label>
+                  <label class="flex items-center gap-1 cursor-pointer">
+                    <input type="checkbox" id="adapt_helplessness_2" onchange="toggleAdaptation('helplessness', 2, this.checked)" class="accent-amberTerm w-4 h-4" />
+                  </label>
+                  <span id="adapt_helplessness_badge" class="ml-1 px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-dossierLight text-gray-500 border border-borderDark">
+                    NÃO ADAPTADO
+                  </span>
+                </div>
+              </div>
+              <p class="text-[11px] text-gray-400 leading-snug">
+                <strong>3/3 Adaptado:</strong> Imune a perdas de SAN por Impotência/Isolamento, mas perde <strong>1d6 de POD</strong> (apatia e fatalismo).
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- BLOCK 05: VÍNCULOS (BONDS) & MOTIVAÇÕES / DISTÚRBIOS -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          
+          <!-- 11. Vínculos (Bonds) -->
+          <div class="lg:col-span-6 dossier-card rounded-lg p-4 sm:p-5">
+            <div class="flex items-center justify-between border-b border-borderDark pb-2.5 mb-3">
+              <div class="flex items-center gap-2">
+                <span class="bg-crimson text-white font-mono text-xs font-bold px-2 py-0.5 rounded-sm">05</span>
+                <h2 class="font-typewriter text-base tracking-wider text-white uppercase">11. VÍNCULOS (BASE = CAR)</h2>
+              </div>
+              <button onclick="addBond()" class="px-2.5 py-1 bg-dossierLight hover:bg-phosphor/20 text-phosphor border border-phosphor/40 rounded text-xs font-mono">+ Vínculo</button>
+            </div>
+            <p class="text-[11px] font-mono text-gray-400 mb-3">
+              Clique em <strong class="text-amberTerm">Projetar Trauma (-1d4)</strong> para gastar <strong>1d4 PVO</strong>, mitigar perda de SAN e subtrair <strong>1d4</strong> do Vínculo (publicando o relatório no canal <em>Missão</em>).
+            </p>
+
+            <div id="bondsList" class="space-y-2.5">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- 12. Motivações e Distúrbios Psicológicos -->
+          <div class="lg:col-span-6 dossier-card rounded-lg p-4 sm:p-5">
+            <div class="flex items-center justify-between border-b border-borderDark pb-2.5 mb-3">
+              <div class="flex items-center gap-2">
+                <span class="bg-crimson text-white font-mono text-xs font-bold px-2 py-0.5 rounded-sm">06</span>
+                <h2 class="font-typewriter text-base tracking-wider text-white uppercase">12. MOTIVAÇÕES & DISTÚRBIOS</h2>
+              </div>
+              <button onclick="addMotivation()" class="px-2.5 py-1 bg-dossierLight hover:bg-crimson/20 text-gray-200 border border-borderDark rounded text-xs font-mono">+ Entrada</button>
+            </div>
+            <p class="text-[11px] font-mono text-gray-400 mb-3">
+              Ao atingir um <strong class="text-crimsonGlow">Ponto de Ruptura</strong>, alterne uma Motivação para <strong class="text-white">DISTÚRBIO</strong> (ex: Paranoia, Amnésia, Fobia, Depressão, Dependência).
+            </p>
+
+            <div id="motivationsList" class="space-y-2">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- BLOCK 06: PERÍCIAS COMPLETAS DO MANUAL DE AGENTES -->
+        <div class="dossier-card rounded-lg p-4 sm:p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-borderDark pb-2.5 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="bg-crimson text-white font-mono text-xs font-bold px-2 py-0.5 rounded-sm">07</span>
+              <h2 class="font-typewriter text-base sm:text-lg tracking-wider text-white uppercase">13. PERÍCIAS APLICÁVEIS & TREINAMENTO</h2>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <input type="text" id="skillSearchInput" oninput="renderSkills()" placeholder="Filtrar perícia..." class="dg-input px-2.5 py-1 rounded text-xs w-36 sm:w-44" />
+              <button onclick="improveCheckedSkills()" title="Entre Operações: rola +1d4% em todas as perícias marcadas com Falha e desmarca." class="px-2.5 py-1 bg-phosphor/15 hover:bg-phosphor/30 text-phosphor border border-phosphor/50 rounded text-xs font-mono font-bold">
+                📈 Evoluir Perícias Marcadas (+1d4%)
+              </button>
+              <button onclick="addCustomSkill()" class="px-2.5 py-1 bg-dossierLight hover:bg-gray-800 text-gray-200 border border-borderDark rounded text-xs font-mono">
+                + Especialidade
+              </button>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-gray-400 mb-3">
+            <span>Clique no nome para rolar <strong class="text-phosphor">1d100</strong>. Falhas marcam <strong class="text-amberTerm">[✓]</strong> automaticamente (exceto <em>Não-Natural</em>).</span>
+            <span class="text-crimsonGlow">Não-Natural reduz SAN Máxima (99 − Não-Natural).</span>
+          </div>
+
+          <div id="skillsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- BLOCK 07: ARSENAL, LETALIDADE %, FERIMENTOS & EQUIPAMENTO -->
+        <div class="dossier-card rounded-lg p-4 sm:p-5 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-borderDark pb-2.5">
+            <div class="flex items-center gap-2">
+              <span class="bg-crimson text-white font-mono text-xs font-bold px-2 py-0.5 rounded-sm">08</span>
+              <h2 class="font-typewriter text-base sm:text-lg tracking-wider text-white uppercase">14–16. ARSENAL, LETALIDADE % & EQUIPAMENTO</h2>
+            </div>
+            <button onclick="addWeapon()" class="px-2.5 py-1 bg-crimson/20 hover:bg-crimson text-crimsonGlow hover:text-white border border-crimson/50 rounded text-xs font-mono font-bold">+ Adicionar Arma</button>
+          </div>
+
+          <!-- Weapons Table -->
+          <div>
+            <h3 class="font-mono text-xs font-bold text-gray-300 uppercase mb-2">16. Armas & Sistemas de Fogo (Cálculo Automático de Dano e Letalidade %)</h3>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs font-mono">
+                <thead>
+                  <tr class="border-b border-borderDark text-gray-400 uppercase">
+                    <th class="py-1.5 px-2">Arma / Sistema</th>
+                    <th class="py-1.5 px-2 w-24">Perícia %</th>
+                    <th class="py-1.5 px-2 w-24">Alcance</th>
+                    <th class="py-1.5 px-2 w-24">Dano</th>
+                    <th class="py-1.5 px-2 w-24">Letalidade %</th>
+                    <th class="py-1.5 px-2 w-20">Munição</th>
+                    <th class="py-1.5 px-2 text-right">Ações</th>
+                  </tr>
+                </thead>
+                <tbody id="weaponsTableBody" class="divide-y divide-borderDark/60">
+                  <!-- Populated by JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Wounds, Armor & Gear -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2 border-t border-borderDark">
+            <div>
+              <label class="block font-mono text-xs font-bold text-gray-300 uppercase mb-1.5">14. Ferimentos, Traumas Físicos & Primeiros Socorros</label>
+              <textarea data-field="wounds" oninput="updateField('wounds', this.value)" rows="3" placeholder="Registre ferimentos graves, perda de atributos, cirurgias ou sequelas..." class="dg-input w-full p-2.5 rounded text-xs"></textarea>
+            </div>
+            <div>
+              <label class="block font-mono text-xs font-bold text-gray-300 uppercase mb-1.5">15. Armaduras & Ferramentas de Trabalho</label>
+              <textarea data-field="gear" oninput="updateField('gear', this.value)" rows="3" placeholder="Ex: Colete Kevlar (Armadura 3), Distintivo Federal, Lanterna Tática, Smartphone descartável..." class="dg-input w-full p-2.5 rounded text-xs"></textarea>
+            </div>
+          </div>
+
+          <!-- Notes -->
+          <div class="pt-2 border-t border-borderDark">
+            <label class="block font-mono text-xs font-bold text-gray-300 uppercase mb-1.5">17–19. Anotações Pessoais, Contatos & Dossiê Confidencial</label>
+            <textarea data-field="notes" oninput="updateField('notes', this.value)" rows="3" placeholder="Histórico com a Delta Green, caixas verdes, contatos na agência, pistas da operação..." class="dg-input w-full p-2.5 rounded text-xs"></textarea>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- TAB 2: GERADOR COMPLETO DE AGENTE                                 -->
+      <!-- ================================================================= -->
+      <section id="tabPanel_generator" class="hidden space-y-5">
+        <div class="dossier-card rounded-lg p-5 sm:p-6 space-y-5 border border-crimson/60">
+          <div class="border-b border-borderDark pb-3 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="font-typewriter text-lg sm:text-xl text-white uppercase tracking-wider">⚡ GERADOR DE AGENTE — MANUAL DE AGENTES</h2>
+              <p class="text-xs font-mono text-gray-400">Siga os 4 passos para gerar atributos, perícias profissionais, pacote bônus, vínculos e equipamento.</p>
+            </div>
+            <span class="stamp-classified text-xs font-bold">RECRUTAMENTO D-112</span>
+          </div>
+
+          <!-- Step 1: Attributes -->
+          <div class="bg-black/70 border border-borderDark rounded p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="font-mono text-xs font-bold text-amberTerm uppercase">Passo 1: Rolagem de Atributos (FOR, CON, DES, INT, POD, CAR)</h3>
+              <div class="flex flex-wrap gap-1.5 font-mono text-xs">
+                <button onclick="rollGenStats4d6()" class="px-3 py-1 rounded bg-crimson hover:bg-crimsonGlow text-white font-bold shadow">🎲 Rolar 4d6 (Descarta Menor)</button>
+                <button onclick="applyGenArray('balanced')" class="px-2.5 py-1 rounded bg-dossierLight hover:bg-gray-800 text-gray-200 border border-borderDark">Equilibrado</button>
+                <button onclick="applyGenArray('specialist')" class="px-2.5 py-1 rounded bg-dossierLight hover:bg-gray-800 text-gray-200 border border-borderDark">Especialista</button>
+                <button onclick="applyGenArray('operational')" class="px-2.5 py-1 rounded bg-dossierLight hover:bg-gray-800 text-gray-200 border border-borderDark">Operacional</button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-3 sm:grid-cols-6 gap-2.5 text-center font-mono">
+              <div class="bg-dossier p-2 rounded border border-borderDark">
+                <div class="text-xs text-gray-400">FOR</div>
+                <input type="number" id="gen_STR" min="3" max="18" value="11" onchange="updateGenPreview()" class="dg-input w-full text-center font-bold text-base mt-1 py-1 rounded" />
+              </div>
+              <div class="bg-dossier p-2 rounded border border-borderDark">
+                <div class="text-xs text-gray-400">CON</div>
+                <input type="number" id="gen_CON" min="3" max="18" value="12" onchange="updateGenPreview()" class="dg-input w-full text-center font-bold text-base mt-1 py-1 rounded" />
+              </div>
+              <div class="bg-dossier p-2 rounded border border-borderDark">
+                <div class="text-xs text-gray-400">DES</div>
+                <input type="number" id="gen_DEX" min="3" max="18" value="12" onchange="updateGenPreview()" class="dg-input w-full text-center font-bold text-base mt-1 py-1 rounded" />
+              </div>
+              <div class="bg-dossier p-2 rounded border border-borderDark">
+                <div class="text-xs text-gray-400">INT</div>
+                <input type="number" id="gen_INT" min="3" max="18" value="13" onchange="updateGenPreview()" class="dg-input w-full text-center font-bold text-base mt-1 py-1 rounded" />
+              </div>
+              <div class="bg-dossier p-2 rounded border border-borderDark">
+                <div class="text-xs text-gray-400">POD</div>
+                <input type="number" id="gen_POW" min="3" max="18" value="13" onchange="updateGenPreview()" class="dg-input w-full text-center font-bold text-base mt-1 py-1 rounded" />
+              </div>
+              <div class="bg-dossier p-2 rounded border border-borderDark">
+                <div class="text-xs text-gray-400">CAR</div>
+                <input type="number" id="gen_CHA" min="3" max="18" value="11" onchange="updateGenPreview()" class="dg-input w-full text-center font-bold text-base mt-1 py-1 rounded" />
+              </div>
+            </div>
+            <div class="text-right font-mono text-xs text-gray-400">
+              Soma Total dos Atributos: <span id="genPointsTotal" class="text-phosphor font-bold">72</span> pts (Referência padrão: 72 pts)
+            </div>
+          </div>
+
+          <!-- Step 2 & 3: Profession, Employer & Bonus Package -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="bg-black/60 border border-borderDark rounded p-4 space-y-3">
+              <h3 class="font-mono text-xs font-bold text-phosphor uppercase">Passo 2: Profissão & Agência Federal</h3>
+              <div>
+                <label class="block font-mono text-[11px] text-gray-400 uppercase mb-1">Profissão Base (Define Perícias e Nº de Vínculos)</label>
+                <select id="genProfessionSelect" onchange="updateGenPreview()" class="dg-input w-full px-3 py-2 rounded text-xs"></select>
+              </div>
+              <div>
+                <label class="block font-mono text-[11px] text-gray-400 uppercase mb-1">Agência Empregadora / Cobertura</label>
+                <select id="genEmployerSelect" class="dg-input w-full px-3 py-2 rounded text-xs">
+                  <option value="FBI — Federal Bureau of Investigation">FBI — Federal Bureau of Investigation</option>
+                  <option value="DEA — Drug Enforcement Administration">DEA — Drug Enforcement Administration</option>
+                  <option value="ICE / HSI — Homeland Security Investigations">ICE / HSI — Homeland Security Investigations</option>
+                  <option value="USMS — U.S. Marshals Service">USMS — U.S. Marshals Service</option>
+                  <option value="CIA — Central Intelligence Agency (SAD / NCS)">CIA — Central Intelligence Agency</option>
+                  <option value="DOS — Departamento de Estado (DSS)">DOS — Departamento de Estado (DSS)</option>
+                  <option value="CDC — Centros de Controle e Prevenção de Doenças">CDC — Centros de Controle e Prevenção de Doenças</option>
+                  <option value="EPA — Agência de Proteção Ambiental (CID)">EPA — Agência de Proteção Ambiental</option>
+                  <option value="Exército / Comando de Operações Especiais (SOCOM)">Exército / Comando de Operações Especiais (SOCOM)</option>
+                  <option value="Marinha / Fuzileiros Navais / Força Aérea">Forças Armadas (USN / USMC / USAF)</option>
+                  <option value="Polícia Metropolitana / Força-Tarefa SWAT">Departamento de Polícia Local / SWAT</option>
+                  <option value="Consultor Civil / Universidade / Hospital">Consultor Civil / Instituição Privada</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="bg-black/60 border border-borderDark rounded p-4 space-y-3">
+              <h3 class="font-mono text-xs font-bold text-phosphor uppercase">Passo 3: Pacote de Perícias Bônus (+20% em 8 perícias)</h3>
+              <div>
+                <label class="block font-mono text-[11px] text-gray-400 uppercase mb-1">Histórico de Treinamento Adicional</label>
+                <select id="genBonusPackageSelect" onchange="updateGenPreview()" class="dg-input w-full px-3 py-2 rounded text-xs"></select>
+              </div>
+              <p class="text-[11px] font-mono text-gray-400 leading-relaxed">
+                Cada pacote adiciona <strong>+20%</strong> em 8 perícias selecionadas (até o limite inicial de 80%). A opção <em>Veterano da Delta Green</em> concede <strong>+10% em Não-Natural</strong> ao custo de <strong>−5 SAN inicial</strong>.
+              </p>
+            </div>
+          </div>
+
+          <!-- Step 4: Identity, Bonds & Motivation -->
+          <div class="bg-black/60 border border-borderDark rounded p-4 space-y-3">
+            <h3 class="font-mono text-xs font-bold text-phosphor uppercase">Passo 4: Identidade, Codinome, Vínculos & Motivação Inicial</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label class="block font-mono text-[11px] text-gray-400 uppercase mb-1">Nome Completo</label>
+                <div class="flex gap-1.5">
+                  <input type="text" id="genNameInput" value="Vance, Marcus" class="dg-input flex-1 px-2.5 py-1.5 rounded text-xs" />
+                  <button onclick="randomizeGenIdentity()" class="px-2.5 py-1.5 bg-dossierLight hover:bg-gray-800 border border-borderDark rounded font-mono text-xs text-gray-300" title="Gerar identidade aleatória">🎲</button>
+                </div>
+              </div>
+              <div>
+                <label class="block font-mono text-[11px] text-gray-400 uppercase mb-1">Codinome Operacional</label>
+                <input type="text" id="genCodenameInput" value="FALCÃO" class="dg-input w-full px-2.5 py-1.5 rounded text-xs font-bold text-amberTerm" />
+              </div>
+              <div>
+                <label class="block font-mono text-[11px] text-gray-400 uppercase mb-1">Motivação Inicial</label>
+                <input type="text" id="genMotivationInput" value="Impedir que o Não-Natural alcance civis inocentes" class="dg-input w-full px-2.5 py-1.5 rounded text-xs" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Preview Box & Final Stamp Button -->
+          <div id="genPreviewBox" class="bg-dossierLight border border-borderDark rounded p-4 font-mono text-xs space-y-1.5 text-gray-200">
+            <!-- Populated dynamically -->
+          </div>
+
+          <div class="flex justify-end pt-2">
+            <button onclick="finalizeGeneratedAgent()" class="px-6 py-3 rounded bg-crimson hover:bg-crimsonGlow text-white font-typewriter text-sm sm:text-base uppercase tracking-wider shadow-xl shadow-crimson/30 transition flex items-center gap-2">
+              <span>STAMP // APLICAR NA FICHA & INICIAR OPERAÇÃO</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- TAB 3: APÊNDICES TÉCNICOS DIDÁTICOS                                -->
+      <!-- ================================================================= -->
+      <section id="tabPanel_appendices" class="hidden space-y-5">
+        <div class="dossier-card rounded-lg p-5 space-y-4 border border-phosphor/40">
+          <div class="border-b border-borderDark pb-3">
+            <h2 class="font-typewriter text-lg sm:text-xl text-phosphor uppercase tracking-wider">📖 APÊNDICES TÉCNICOS — MANUAL DE REFERÊNCIA RÁPIDA</h2>
+            <p class="text-xs font-mono text-gray-400">Guia didático de mecânicas do sistema Delta Green e jurisdição das agências federais.</p>
+          </div>
+
+          <!-- Internal Appendix Sub-Tabs -->
+          <div class="flex flex-wrap gap-1.5 font-mono text-xs">
+            <button onclick="switchAppendixTab('core')" id="appTabBtn_core" class="app-tab px-3 py-1.5 rounded bg-phosphor/20 text-phosphor border border-phosphor/50 font-bold">1. Testes, Críticos & Desastres</button>
+            <button onclick="switchAppendixTab('sanity')" id="appTabBtn_sanity" class="app-tab px-3 py-1.5 rounded bg-dossierLight text-gray-300 border border-borderDark">2. Sanidade, Vínculos & Adaptação</button>
+            <button onclick="switchAppendixTab('combat')" id="appTabBtn_combat" class="app-tab px-3 py-1.5 rounded bg-dossierLight text-gray-300 border border-borderDark">3. Combate & Letalidade %</button>
+            <button onclick="switchAppendixTab('home')" id="appTabBtn_home" class="app-tab px-3 py-1.5 rounded bg-dossierLight text-gray-300 border border-borderDark">4. Entre Operações ("O Lar")</button>
+            <button onclick="switchAppendixTab('agencies')" id="appTabBtn_agencies" class="app-tab px-3 py-1.5 rounded bg-dossierLight text-gray-300 border border-borderDark">5. Agências & Ferramentas</button>
+          </div>
+
+          <!-- Appendix Content Body -->
+          <div id="appendixContentBody" class="bg-black/60 border border-borderDark rounded p-4 sm:p-5 text-sm text-gray-200 leading-relaxed">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- RIGHT COLUMN: CO-OP SERVER "MISSÃO" & TACTICAL DICE TERMINAL (4 COLS)-->
+    <!-- =================================================================== -->
+    <aside class="xl:col-span-4 flex flex-col">
+      <div class="dossier-card rounded-lg p-4 flex flex-col h-[calc(100vh-7.5rem)] xl:sticky xl:top-28 min-h-[680px]">
+        
+        <!-- Co-op Server Connection Header -->
+        <div class="border-b border-borderDark pb-3 mb-2.5 space-y-2">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span id="connectionStatusDot" class="w-2.5 h-2.5 rounded-full bg-phosphor animate-pulse"></span>
+              <h2 class="font-typewriter text-sm sm:text-base text-white tracking-wider uppercase">SERVIDOR CO-OP // TERMINAL</h2>
+            </div>
+            <span id="connectionStatusText" class="text-[10px] font-mono text-phosphor uppercase font-bold">ONLINE</span>
+          </div>
+
+          <!-- Editable Callsign & Room Controls -->
+          <div class="grid grid-cols-12 gap-1.5 font-mono text-xs">
+            <div class="col-span-6 relative">
+              <span class="absolute left-2 top-1/2 -translate-y-1/2 text-[9px] text-gray-500 uppercase">CODINOME:</span>
+              <input type="text" id="terminalCallsignInput" oninput="updateTerminalCallsign(this.value)" placeholder="CORVO" class="dg-input w-full pl-16 pr-2 py-1 rounded text-xs font-bold text-white" />
+            </div>
+            <div class="col-span-6 relative">
+              <span class="absolute left-2 top-1/2 -translate-y-1/2 text-[9px] text-gray-500 uppercase">SALA:</span>
+              <input type="text" id="roomCodeInput" value="Missão" class="dg-input w-full pl-11 pr-2 py-1 rounded text-xs font-bold text-amberTerm" />
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between gap-1.5 font-mono text-[11px]">
+            <div class="flex gap-1.5">
+              <button onclick="joinCoopRoom()" class="px-2.5 py-1 rounded bg-phosphor/20 hover:bg-phosphor/30 text-phosphor border border-phosphor/50 font-bold uppercase transition">
+                Conectar
+              </button>
+              <button id="leaveRoomBtn" onclick="leaveCoopRoom()" class="px-2.5 py-1 rounded bg-crimson/20 hover:bg-crimson text-crimsonGlow hover:text-white border border-crimson/50 uppercase transition">
+                Sair / Trocar Sala
+              </button>
+            </div>
+            <span class="text-phosphor" id="onlineAgentsCount">1 online</span>
+          </div>
+
+          <!-- Connected Peers Badges -->
+          <div id="connectedPeersList" class="flex flex-wrap gap-1 text-[10px] font-mono pt-0.5">
+            <!-- Peer badges -->
+          </div>
+        </div>
+
+        <!-- Quick Dice, Sanity & Lethality Simulator -->
+        <div class="bg-black/75 border border-borderDark rounded p-2.5 mb-2.5 space-y-2 font-mono text-xs">
+          <!-- Standard Dice Row -->
+          <div class="grid grid-cols-6 gap-1">
+            <button onclick="rollGenericDie(100)" class="py-1 rounded bg-crimson/30 hover:bg-crimson text-white font-bold border border-crimson/60 transition">d100</button>
+            <button onclick="rollGenericDie(20)" class="py-1 rounded bg-dossierLight hover:bg-gray-800 text-gray-200 border border-borderDark transition">d20</button>
+            <button onclick="rollGenericDie(10)" class="py-1 rounded bg-dossierLight hover:bg-gray-800 text-gray-200 border border-borderDark transition">d10</button>
+            <button onclick="rollGenericDie(8)" class="py-1 rounded bg-dossierLight hover:bg-gray-800 text-gray-200 border border-borderDark transition">d8</button>
+            <button onclick="rollGenericDie(6)" class="py-1 rounded bg-dossierLight hover:bg-gray-800 text-gray-200 border border-borderDark transition">d6</button>
+            <button onclick="rollGenericDie(4)" class="py-1 rounded bg-dossierLight hover:bg-gray-800 text-gray-200 border border-borderDark transition">d4</button>
+          </div>
+
+          <!-- Sanity Roller with Trigger Selector -->
+          <div class="pt-1.5 border-t border-borderDark/80 flex flex-wrap items-center gap-1">
+            <span class="text-[10px] text-crimsonGlow font-bold uppercase">SAN:</span>
+            <input type="text" id="sanPassInput" value="0" title="Perda se passar" class="dg-input w-10 text-center py-0.5 rounded text-[11px]" />
+            <span class="text-gray-500">/</span>
+            <input type="text" id="sanFailInput" value="1d6" title="Perda se falhar" class="dg-input w-12 text-center py-0.5 rounded text-[11px]" />
+            <select id="sanTriggerSelect" class="dg-input flex-1 px-1.5 py-0.5 rounded text-[10px] text-gray-200">
+              <option value="Não-Natural">Gatilho: Não-Natural</option>
+              <option value="Violência">Gatilho: Violência</option>
+              <option value="Desadaptação">Gatilho: Desadaptação</option>
+            </select>
+            <button onclick="rollSanityCheckWidget()" class="px-2 py-0.5 rounded bg-crimson hover:bg-crimsonGlow text-white text-[10px] font-bold uppercase">Rolar</button>
+          </div>
+
+          <!-- Quick Lethality % Simulator -->
+          <div class="pt-1.5 border-t border-borderDark/80 flex items-center gap-1.5">
+            <span class="text-[10px] text-amberTerm font-bold uppercase">LETALIDADE %:</span>
+            <input type="number" id="quickLethalityInput" value="15" min="1" max="99" class="dg-input w-14 text-center py-0.5 rounded text-[11px] font-bold text-amberTerm" />
+            <button onclick="rollQuickLethality()" class="flex-1 py-0.5 rounded bg-amberTerm/20 hover:bg-amberTerm/35 text-amberTerm border border-amberTerm/50 text-[10px] font-bold uppercase">
+              ☠️ Simular Letalidade
+            </button>
+          </div>
+        </div>
+
+        <!-- Tactical Chat & Roll Log Feed -->
+        <div id="chatLogFeed" class="flex-1 overflow-y-auto space-y-2 pr-1 font-mono text-xs">
+          <!-- Messages rendered here -->
+        </div>
+
+        <!-- Chat Message Input -->
+        <div class="mt-2.5 pt-2 border-t border-borderDark flex gap-1.5">
+          <input type="text" id="chatMessageInput" placeholder="Mensagem tática ou rolagem (ex: 2d6+2)..." onkeydown="if(event.key==='Enter') sendChatMessage()" class="dg-input flex-1 px-2.5 py-1.5 rounded text-xs" />
+          <button onclick="sendChatMessage()" class="px-3 py-1.5 rounded bg-crimson hover:bg-crimsonGlow text-white font-mono text-xs font-bold uppercase transition">
+            Enviar
+          </button>
+        </div>
+
+      </div>
+    </aside>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL: GERENCIADOR DE DOSSIÊS SALVOS                                  -->
+  <!-- ===================================================================== -->
+  <div id="rosterModal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm hidden flex items-center justify-center p-3 sm:p-6">
+    <div class="dossier-card rounded-lg max-w-2xl w-full max-h-[85vh] flex flex-col overflow-hidden border border-amberTerm/50">
+      <div class="px-5 py-3.5 bg-black border-b border-borderDark flex items-center justify-between">
+        <div>
+          <h2 class="font-typewriter text-lg text-amberTerm uppercase tracking-wider">🗂️ ARQUIVO DE DOSSIÊS LOCAIS</h2>
+          <p class="text-[11px] font-mono text-gray-400">Alterne entre Agentes salvos no navegador ou crie um novo dossiê em branco</p>
+        </div>
+        <button onclick="closeModal('rosterModal')" class="text-gray-400 hover:text-white font-mono text-lg px-2">✕</button>
+      </div>
+
+      <div class="p-5 overflow-y-auto space-y-4">
+        <div class="flex flex-wrap gap-2">
+          <button onclick="createNewBlankAgent()" class="px-3 py-1.5 rounded bg-crimson hover:bg-crimsonGlow text-white font-mono text-xs font-bold">+ Novo Dossiê em Branco</button>
+          <button onclick="exportAgentJSON()" class="px-3 py-1.5 rounded bg-dossierLight hover:bg-gray-800 text-phosphor border border-phosphor/40 font-mono text-xs">⬇ Exportar Ativo (.JSON)</button>
+        </div>
+
+        <div id="savedAgentsList" class="space-y-2">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION BOX (NO ALERT/CONFIRM USED) -->
+  <div id="toastContainer" class="fixed bottom-4 right-4 z-50 space-y-2 pointer-events-none"></div>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION JAVASCRIPT                                                -->
+  <!-- ===================================================================== -->
+  <script>
+    // =========================================================================
+    // 1. TACTILE WEB AUDIO SYNTHESIZER (TYPEWRITER, STAMP, DICE ROLL)
+    // =========================================================================
+    let audioCtx = null;
+    let sfxEnabled = true;
+
+    function initAudio() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (AudioContext) audioCtx = new AudioContext();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function toggleAudio() {
+      sfxEnabled = !sfxEnabled;
+      const btn = document.getElementById('audioToggleBtn');
+      if (sfxEnabled) {
+        btn.textContent = '🔊 SOM: ON';
+        btn.className = 'px-2.5 py-1.5 rounded bg-black border border-phosphor/50 hover:border-phosphor text-phosphor font-mono text-xs font-bold transition flex items-center gap-1';
+        initAudio();
+        playSfx('type');
+      } else {
+        btn.textContent = '🔇 SOM: OFF';
+        btn.className = 'px-2.5 py-1.5 rounded bg-black border border-borderDark text-gray-500 font-mono text-xs font-bold transition flex items-center gap-1';
+      }
+    }
+
+    function playSfx(type) {
+      if (!sfxEnabled) return;
+      try {
+        initAudio();
+        if (!audioCtx) return;
+        const now = audioCtx.currentTime;
+
+        if (type === 'type') {
+          // Dry mechanical typewriter key clack
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'square';
+          osc.frequency.setValueAtTime(750, now);
+          osc.frequency.exponentialRampToValueAtTime(110, now + 0.032);
+          gain.gain.setValueAtTime(0.07, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.035);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.038);
+        } else if (type === 'stamp') {
+          // Heavy confidential rubber stamp thud
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(160, now);
+          osc.frequency.exponentialRampToValueAtTime(42, now + 0.14);
+          gain.gain.setValueAtTime(0.24, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.17);
+        } else if (type === 'roll') {
+          // Crisp dice rattle
+          [0, 0.045, 0.09].forEach((offset, idx) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(320 + idx * 140, now + offset);
+            osc.frequency.exponentialRampToValueAtTime(140, now + offset + 0.04);
+            gain.gain.setValueAtTime(0.08, now + offset);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.04);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now + offset);
+            osc.stop(now + offset + 0.045);
+          });
+        } else if (type === 'crit') {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(783.99, now + 0.08);
+          osc.frequency.setValueAtTime(1046.5, now + 0.16);
+          gain.gain.setValueAtTime(0.11, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.35);
+        } else if (type === 'fumble') {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(125, now);
+          osc.frequency.linearRampToValueAtTime(58, now + 0.35);
+          gain.gain.setValueAtTime(0.13, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.38);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.4);
+        }
+      } catch (e) {
+        // Ignore browser autoplay restrictions silently
+      }
+    }
+
+    function showToast(msg, variant = 'info') {
+      const container = document.getElementById('toastContainer');
+      const el = document.createElement('div');
+      const colors = {
+        info: 'border-phosphor/60 text-phosphor bg-[#0a0e0a]',
+        warn: 'border-amberTerm/60 text-amberTerm bg-[#120e07]',
+        danger: 'border-crimson text-crimsonGlow bg-[#140708]'
+      };
+      el.className = `px-3.5 py-2 rounded border shadow-xl font-mono text-xs pointer-events-auto transition-all duration-300 ${colors[variant] || colors.info}`;
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        setTimeout(() => el.remove(), 300);
+      }, 3200);
+    }
+
+    // =========================================================================
+    // 2. DELTA GREEN OFFICIAL DATA (MANUAL DE AGENTES)
+    // =========================================================================
+    const BASE_SKILLS = [
+      { id: 'antropologia', name: 'Antropologia', base: 0 },
+      { id: 'armas_fogo', name: 'Armas de Fogo', base: 20 },
+      { id: 'armas_pesadas', name: 'Armas Pesadas', base: 0 },
+      { id: 'arrombamento', name: 'Arrombamento', base: 10 },
+      { id: 'arte', name: 'Arte (Especialidade)', base: 0 },
+      { id: 'artes_marciais', name: 'Artes Marciais', base: 0 },
+      { id: 'atletismo', name: 'Atletismo', base: 30 },
+      { id: 'burocracia', name: 'Burocracia', base: 10 },
+      { id: 'ciencia', name: 'Ciência (Especialidade)', base: 0 },
+      { id: 'cirurgia', name: 'Cirurgia', base: 0 },
+      { id: 'conducao', name: 'Condução', base: 20 },
+      { id: 'contabilidade', name: 'Contabilidade', base: 10 },
+      { id: 'direito', name: 'Direito', base: 0 },
+      { id: 'disfarce', name: 'Disfarce', base: 10 },
+      { id: 'esquiva', name: 'Esquiva', base: 30 },
+      { id: 'farmacia', name: 'Farmácia', base: 0 },
+      { id: 'furtividade', name: 'Furtividade', base: 10 },
+      { id: 'historia', name: 'História', base: 10 },
+      { id: 'lingua_estrangeira', name: 'Língua Estrangeira', base: 0 },
+      { id: 'medicina', name: 'Medicina', base: 0 },
+      { id: 'natacao', name: 'Natação', base: 20 },
+      { id: 'nao_natural', name: 'Não-Natural', base: 0, noFailCheck: true },
+      { id: 'navegacao', name: 'Navegação', base: 10 },
+      { id: 'ocultismo', name: 'Ocultismo', base: 10 },
+      { id: 'oficio', name: 'Ofício (Especialidade)', base: 0 },
+      { id: 'persuasao', name: 'Persuasão', base: 20 },
+      { id: 'pilotagem', name: 'Pilotagem (Tipo)', base: 0 },
+      { id: 'primeiros_socorros', name: 'Primeiros Socorros', base: 10 },
+      { id: 'prontidao', name: 'Prontidão', base: 20 },
+      { id: 'psicoterapia', name: 'Psicoterapia', base: 10 },
+      { id: 'quimica', name: 'Química', base: 0 },
+      { id: 'rastreamento', name: 'Rastreamento', base: 10 },
+      { id: 'sigint', name: 'SIGINT', base: 0 },
+      { id: 'sobrevivencia', name: 'Sobrevivência', base: 10 },
+      { id: 'tecnologia', name: 'Tecnologia', base: 0 },
+      { id: 'vigilancia', name: 'Vigilância', base: 10 }
+    ];
+
+    const PROFESSIONS = [
+      {
+        id: 'agente_federal',
+        name: 'Agente Federal (FBI / DEA / ICE / USMS)',
+        bonds: 3,
+        skills: {
+          armas_fogo: 50, atletismo: 50, burocracia: 40, conducao: 50, direito: 30,
+          persuasao: 50, prontidao: 50, vigilancia: 40, artes_marciais: 40,
+          contabilidade: 30, criminologia: 50
+        },
+        gear: 'Distintivo Federal, Pistola Glock 19 (9mm), Colete Kevlar (Armadura 3), Algemas, Smartphone Seguro, Credencial de Acesso.'
+      },
+      {
+        id: 'operacoes_especiais',
+        name: 'Operador de Forças Especiais / Militar (SOCOM)',
+        bonds: 2,
+        skills: {
+          armas_fogo: 60, armas_pesadas: 50, artes_marciais: 50, atletismo: 60,
+          furtividade: 50, navegacao: 50, prontidao: 50, primeiros_socorros: 40,
+          sobrevivencia: 50, esquiva: 50
+        },
+        gear: 'Carabina M4A1, Pistola M9, Colete Balístico Pesado (Armadura 4), Óculos de Visão Noturna, Kit Médico de Combate.'
+      },
+      {
+        id: 'oficial_inteligencia',
+        name: 'Oficial de Inteligência / Analista (CIA / NSA)',
+        bonds: 3,
+        skills: {
+          burocracia: 40, lingua_estrangeira: 50, persuasao: 50, prontidao: 50,
+          sigint: 40, vigilancia: 50, disfarce: 40, armas_fogo: 40, historia: 40
+        },
+        gear: 'Passaporte Diplomático/Cobertura, Laptop Criptografado, Telefone Satélite, Pistola Compacta (9mm).'
+      },
+      {
+        id: 'cientista_medico',
+        name: 'Cientista / Médico / Pesquisador (CDC / EPA)',
+        bonds: 3,
+        skills: {
+          biologia: 60, cirurgia: 50, farmacia: 50, medicina: 60,
+          persuasao: 40, primeiros_socorros: 60, quimica: 50, ciencia: 60, burocracia: 40
+        },
+        gear: 'Maleta Médica Completa, Traje Hazmat Nível B, Credencial CDC/EPA, Contador Geiger e Amostras.'
+      },
+      {
+        id: 'historiador_antropologo',
+        name: 'Historiador / Antropólogo / Arquivista',
+        bonds: 4,
+        skills: {
+          antropologia: 50, burocracia: 40, historia: 60, lingua_estrangeira: 50,
+          ocultismo: 40, persuasao: 40, arqueologia: 50
+        },
+        gear: 'Gravador Digital, Câmera DSLR, Acesso a Arquivos Universitários e Restritos, Cadernos de Campo.'
+      },
+      {
+        id: 'policial_swat',
+        name: 'Policial / Detetive de Homicídios / SWAT',
+        bonds: 3,
+        skills: {
+          armas_fogo: 50, artes_marciais: 40, atletismo: 50, burocracia: 30,
+          conducao: 50, direito: 30, persuasao: 50, primeiros_socorros: 30,
+          prontidao: 50, vigilancia: 40
+        },
+        gear: 'Distintivo Policial, Pistola .40 S&W, Espingarda Calibre 12 no porta-malas, Colete Kevlar (Armadura 3).'
+      },
+      {
+        id: 'jornalista_investigador',
+        name: 'Jornalista Investigativo / Especialista SIGINT',
+        bonds: 4,
+        skills: {
+          arte: 50, burocracia: 40, historia: 40, persuasao: 60,
+          prontidao: 50, vigilancia: 40, sigint: 40, tecnologia: 40
+        },
+        gear: 'Credencial de Imprensa, Gravador Oculto, Câmera Teleobjetiva, Workstation Portátil.'
+      }
+    ];
+
+    const BONUS_PACKAGES = [
+      { id: 'investigador', name: 'Investigador / Detetive (+20% em 8 perícias)', skills: ['prontidao', 'burocracia', 'criminologia', 'disfarce', 'armas_fogo', 'direito', 'persuasao', 'vigilancia'] },
+      { id: 'combate', name: 'Operador Tático / Combate (+20% em 8 perícias)', skills: ['prontidao', 'atletismo', 'esquiva', 'armas_fogo', 'primeiros_socorros', 'artes_marciais', 'furtividade', 'sobrevivencia'] },
+      { id: 'academico', name: 'Acadêmico / Pesquisador (+20% em 8 perícias)', skills: ['antropologia', 'burocracia', 'lingua_estrangeira', 'historia', 'ocultismo', 'persuasao', 'ciencia', 'tecnologia'] },
+      { id: 'medico_campo', name: 'Médico / Socorrista (+20% em 8 perícias)', skills: ['prontidao', 'farmacia', 'primeiros_socorros', 'medicina', 'persuasao', 'psicoterapia', 'ciencia', 'cirurgia'] },
+      { id: 'infiltracao', name: 'Espionagem / Infiltração (+20% em 8 perícias)', skills: ['prontidao', 'atletismo', 'disfarce', 'esquiva', 'armas_fogo', 'arrombamento', 'furtividade', 'vigilancia'] },
+      { id: 'veterano_dg', name: 'Veterano da Delta Green (+10% Não-Natural, -5 SAN, +20% em 7 perícias)', isVeteran: true, skills: ['prontidao', 'armas_fogo', 'ocultismo', 'persuasao', 'furtividade', 'primeiros_socorros', 'burocracia'] }
+    ];
+
+    // =========================================================================
+    // 3. STATE MANAGEMENT & LOCALSTORAGE
+    // =========================================================================
+    const STORAGE_KEY = 'delta_green_agents_v2';
+    let savedAgents = [];
+    let state = null;
+
+    function createDefaultAgent() {
+      const stats = { STR: 11, CON: 12, DEX: 12, INT: 14, POW: 13, CHA: 11 };
+      const hpMax = Math.ceil((stats.STR + stats.CON) / 2);
+      const sanInitial = stats.POW * 5;
+      const bp = sanInitial - stats.POW;
+
+      const skills = BASE_SKILLS.map(s => ({
+        id: s.id,
+        name: s.name,
+        value: s.base,
+        failed: false,
+        noFailCheck: !!s.noFailCheck
+      }));
+
+      const presetValues = {
+        armas_fogo: 50, atletismo: 50, burocracia: 40, conducao: 50,
+        direito: 40, persuasao: 50, prontidao: 60, vigilancia: 50,
+        furtividade: 30, primeiros_socorros: 30, ocultismo: 20
+      };
+      skills.forEach(sk => {
+        if (presetValues[sk.id] !== undefined) sk.value = presetValues[sk.id];
+      });
+
+      return {
+        id: 'agent_' + Date.now(),
+        name: 'Mercer, Elena',
+        codename: 'CORVO',
+        profession: 'Agente Federal',
+        employer: 'FBI — Divisão de Investigação Criminal',
+        nationality: 'Norte-americana',
+        ageSex: '34 / F',
+        education: 'Mestrado em Criminologia (Academia do FBI, Quantico)',
+        photo: '',
+        stats,
+        statNotes: {
+          STR: '', CON: '', DEX: '',
+          INT: 'Mente analítica e fria',
+          POW: 'Determinação inabalável',
+          CHA: ''
+        },
+        derived: {
+          hpCurrent: hpMax,
+          hpMax: hpMax,
+          wpCurrent: stats.POW,
+          wpMax: stats.POW,
+          sanCurrent: sanInitial,
+          sanInitial: sanInitial,
+          breakingPoint: bp
+        },
+        adaptation: {
+          violence: [false, false, false],
+          helplessness: [false, false, false]
+        },
+        bonds: [
+          { id: 'b1', name: 'David Mercer (Irmão mais novo)', score: 11, damaged: false },
+          { id: 'b2', name: 'Agente Especial Marcus Cole (Parceiro)', score: 11, damaged: false },
+          { id: 'b3', name: 'Dra. Clara Vance (Mentora Acadêmica)', score: 11, damaged: false }
+        ],
+        motivations: [
+          { id: 'm1', text: 'Proteger civis inocentes do que espreita no escuro', isDisorder: false },
+          { id: 'm2', text: 'Descobrir a verdade sobre o desaparecimento da Equipe 4', isDisorder: false },
+          { id: 'm3', text: 'Manter a fachada de normalidade perante a família', isDisorder: false }
+        ],
+        skills,
+        weapons: [
+          { id: 'w1', name: 'Glock 19 (9mm)', skillPct: 50, range: '20m', damage: '1d10', lethality: 0, ammo: '15/15' },
+          { id: 'w2', name: 'Espingarda Tática Cal. 12', skillPct: 50, range: '10m', damage: '2d8', lethality: 0, ammo: '6/6' },
+          { id: 'w3', name: 'Granada de Fragmentação M67', skillPct: 50, range: '20m', damage: '—', lethality: 15, ammo: '1' }
+        ],
+        wounds: 'Nenhum ferimento ativo. Cicatriz antiga no ombro esquerdo (Operação NIGHTFALL).',
+        gear: 'Distintivo Federal, Colete Kevlar Oculto (Armadura 3), Lanterna Tática SureFire, Smartphone descartável, Kit Forense.',
+        notes: 'Recrutada pela Célula-M após incidente em Duluth. Contato via Caixa Postal 409.'
+      };
+    }
+
+    function loadFromStorage() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) savedAgents = JSON.parse(raw);
+      } catch (e) {
+        savedAgents = [];
+      }
+      if (!Array.isArray(savedAgents) || savedAgents.length === 0) {
+        savedAgents = [createDefaultAgent()];
+      }
+      state = savedAgents[0];
+      // Ensure backwards compatibility for adaptation/codename
+      if (!state.adaptation) {
+        state.adaptation = { violence: [false, false, false], helplessness: [false, false, false] };
+      }
+      if (state.codename === undefined) state.codename = 'AGENTE';
+      saveToStorage(false);
+    }
+
+    function saveToStorage(updateBadge = true) {
+      try {
+        const idx = savedAgents.findIndex(a => a.id === state.id);
+        if (idx >= 0) savedAgents[idx] = state;
+        else savedAgents.unshift(state);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(savedAgents));
+        if (updateBadge) {
+          document.getElementById('savedCountBadge').textContent = savedAgents.length;
+        }
+      } catch (e) {}
+    }
+
+    function getActiveCallsign() {
+      const termInput = document.getElementById('terminalCallsignInput');
+      if (termInput && termInput.value.trim()) return termInput.value.trim();
+      if (state.codename && state.codename.trim()) return state.codename.trim();
+      return state.name || 'Agente';
+    }
+
+    // =========================================================================
+    // 4. MAIN TAB & APPENDIX TAB NAVIGATION
+    // =========================================================================
+    function switchMainTab(tabName) {
+      playSfx('type');
+      ['dossier', 'generator', 'appendices'].forEach(t => {
+        const panel = document.getElementById('tabPanel_' + t);
+        const btn = document.getElementById('mainTabBtn_' + t);
+        if (t === tabName) {
+          panel.classList.remove('hidden');
+          btn.className = 'px-3.5 py-1.5 rounded bg-crimson text-white font-bold uppercase tracking-wider shadow shadow-crimson/30 transition';
+        } else {
+          panel.classList.add('hidden');
+          btn.className = 'px-3.5 py-1.5 rounded bg-dossierLight hover:bg-gray-800 text-gray-300 border border-borderDark uppercase tracking-wider transition';
+        }
+      });
+
+      if (tabName === 'generator') updateGenPreview();
+      if (tabName === 'appendices') switchAppendixTab('core');
+    }
+
+    // =========================================================================
+    // 5. RENDERING FUNCTIONS
+    // =========================================================================
+    function renderAll() {
+      ['name', 'codename', 'profession', 'employer', 'nationality', 'ageSex', 'education', 'wounds', 'gear', 'notes'].forEach(field => {
+        const el = document.querySelector(`[data-field="${field}"]`);
+        if (el) el.value = state[field] || '';
+      });
+
+      // Sync terminal callsign input
+      const callsignEl = document.getElementById('terminalCallsignInput');
+      if (callsignEl) callsignEl.value = state.codename || state.name || 'CORVO';
+
+      // Photo
+      const img = document.getElementById('agentPhotoImg');
+      const ph = document.getElementById('agentPhotoPlaceholder');
+      if (state.photo) {
+        img.src = state.photo;
+        img.classList.remove('hidden');
+        ph.classList.add('hidden');
+      } else {
+        img.classList.add('hidden');
+        ph.classList.remove('hidden');
+      }
+
+      document.getElementById('savedCountBadge').textContent = savedAgents.length;
+
+      renderStats();
+      renderDerived();
+      renderAdaptation();
+      renderBonds();
+      renderMotivations();
+      renderSkills();
+      renderWeapons();
+    }
+
+    function renderStats() {
+      const statDefs = [
+        { key: 'STR', label: 'Força (FOR)' },
+        { key: 'CON', label: 'Constituição (CON)' },
+        { key: 'DEX', label: 'Destreza (DES)' },
+        { key: 'INT', label: 'Inteligência (INT)' },
+        { key: 'POW', label: 'Poder (POD)' },
+        { key: 'CHA', label: 'Carisma (CAR)' }
+      ];
+      const tbody = document.getElementById('statsTableBody');
+      tbody.innerHTML = statDefs.map(st => {
+        const val = Number(state.stats[st.key]) || 10;
+        const x5 = val * 5;
+        const highlight = val <= 8 ? 'text-crimsonGlow' : (val >= 13 ? 'text-phosphor' : 'text-white');
+        return `
+          <tr class="hover:bg-white/[0.02]">
+            <td class="py-1.5 px-2 font-mono text-xs font-bold text-gray-200">${st.label}</td>
+            <td class="py-1.5 px-2 text-center">
+              <input type="number" min="3" max="18" value="${val}" onchange="updateStat('${st.key}', this.value)" class="dg-input w-14 text-center py-0.5 rounded font-bold text-sm ${highlight}" />
+            </td>
+            <td class="py-1.5 px-2 text-center">
+              <button onclick="rollSkillOrStat('${st.label}', ${x5})" class="w-16 py-0.5 rounded bg-dossierLight hover:bg-crimson text-phosphor hover:text-white border border-borderDark font-mono text-xs font-bold transition">
+                ${x5}%
+              </button>
+            </td>
+            <td class="py-1.5 px-2">
+              <input type="text" value="${escapeHtml(state.statNotes[st.key] || '')}" onchange="updateStatNote('${st.key}', this.value)" placeholder="${val <= 8 || val >= 13 ? 'Descreva traço marcante...' : '—'}" class="dg-input w-full px-2 py-0.5 rounded text-xs" />
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function renderDerived() {
+      const d = state.derived;
+      const nonNat = state.skills.find(s => s.id === 'nao_natural')?.value || 0;
+      const maxSan = Math.max(0, 99 - Number(nonNat));
+
+      document.getElementById('hpCurrent').value = d.hpCurrent;
+      document.getElementById('hpMax').value = d.hpMax;
+      document.getElementById('wpCurrent').value = d.wpCurrent;
+      document.getElementById('wpMax').value = d.wpMax;
+      document.getElementById('sanCurrent').value = d.sanCurrent;
+      document.getElementById('sanMaxDisplay').textContent = maxSan;
+      document.getElementById('breakingPoint').value = d.breakingPoint;
+
+      // Critical pulse alerts when SAN <= PR or PV <= 2
+      const sanBox = document.getElementById('sanBox');
+      const bpBanner = document.getElementById('breakingPointBanner');
+      if (Number(d.sanCurrent) <= Number(d.breakingPoint)) {
+        sanBox.classList.add('critical-alert-pulse');
+        bpBanner.classList.remove('hidden');
+      } else {
+        sanBox.classList.remove('critical-alert-pulse');
+        bpBanner.classList.add('hidden');
+      }
+
+      const hpBox = document.getElementById('hpBox');
+      if (Number(d.hpCurrent) <= 2) {
+        hpBox.classList.add('critical-alert-pulse');
+      } else {
+        hpBox.classList.remove('critical-alert-pulse');
+      }
+    }
+
+    function renderAdaptation() {
+      ['violence', 'helplessness'].forEach(type => {
+        const arr = state.adaptation[type] || [false, false, false];
+        arr.forEach((checked, i) => {
+          const cb = document.getElementById(`adapt_${type}_${i}`);
+          if (cb) cb.checked = !!checked;
+        });
+        const badge = document.getElementById(`adapt_${type}_badge`);
+        const isAdapted = arr.every(Boolean);
+        if (badge) {
+          if (isAdapted) {
+            badge.textContent = 'ADAPTADO';
+            badge.className = 'ml-1 px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-crimson text-white border border-crimsonGlow shadow';
+          } else {
+            badge.textContent = `${arr.filter(Boolean).length}/3`;
+            badge.className = 'ml-1 px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-dossierLight text-gray-400 border border-borderDark';
+          }
+        }
+      });
+    }
+
+    function renderBonds() {
+      const list = document.getElementById('bondsList');
+      if (!state.bonds.length) {
+        list.innerHTML = `<div class="text-xs font-mono text-gray-500 italic py-2">Nenhum vínculo ativo. Um Agente sem vínculos não tem âncora com a humanidade.</div>`;
+        return;
+      }
+      list.innerHTML = state.bonds.map((b, idx) => {
+        const isBroken = Number(b.score) <= 0;
+        return `
+          <div class="bg-black/70 border ${isBroken ? 'border-crimson bg-crimson/10' : (b.damaged ? 'border-amberTerm/60' : 'border-borderDark')} rounded p-2.5 flex flex-wrap sm:flex-nowrap items-center justify-between gap-2">
+            <div class="flex-1 min-w-[160px]">
+              <div class="flex items-center gap-2">
+                <input type="text" value="${escapeHtml(b.name)}" onchange="updateBond(${idx}, 'name', this.value)" placeholder="Nome / Relação" class="dg-input w-full px-2 py-1 rounded text-xs font-bold ${isBroken ? 'line-through text-crimsonGlow' : ''}" />
+              </div>
+              <div class="mt-1.5 flex flex-wrap items-center justify-between gap-2 text-[10px] font-mono">
+                ${isBroken
+                  ? `<span class="px-2 py-0.5 rounded bg-crimson text-white font-bold uppercase tracking-wider">⚠️ VÍNCULO ROMPIDO [0] — BLOQUEADO</span>`
+                  : `<button onclick="projectOntoBond(${idx})" title="Gasta 1d4 PVO, mitiga perda de SAN, reduz este Vínculo em 1d4 e envia relatório ao chat" class="px-2 py-0.5 rounded bg-amberTerm/20 hover:bg-amberTerm/35 text-amberTerm border border-amberTerm/50 font-bold transition">
+                      ⚡ Projetar Trauma (-1d4)
+                    </button>`
+                }
+                <label class="flex items-center gap-1 cursor-pointer text-gray-400">
+                  <input type="checkbox" ${b.damaged ? 'checked' : ''} onchange="updateBond(${idx}, 'damaged', this.checked)" class="accent-crimson" />
+                  <span>Danificado</span>
+                </label>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <input type="number" min="0" max="25" value="${b.score}" onchange="updateBond(${idx}, 'score', Number(this.value))" class="dg-input w-12 text-center py-1 rounded font-bold text-sm ${isBroken ? 'text-crimsonGlow border-crimson' : 'text-white'}" />
+              <button onclick="removeBond(${idx})" class="text-gray-500 hover:text-crimson px-1.5 text-xs font-mono">✕</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderMotivations() {
+      const list = document.getElementById('motivationsList');
+      list.innerHTML = state.motivations.map((m, idx) => `
+        <div class="bg-black/60 border ${m.isDisorder ? 'border-crimson bg-crimson/15' : 'border-borderDark'} rounded p-2 flex items-center gap-2">
+          <button onclick="toggleMotivationDisorder(${idx})" title="Alternar entre Motivação e Distúrbio Psicológico" class="px-1.5 py-0.5 rounded text-[10px] font-mono font-bold uppercase shrink-0 ${m.isDisorder ? 'bg-crimson text-white' : 'bg-dossierLight text-gray-400 border border-borderDark'}">
+            ${m.isDisorder ? 'DISTÚRBIO' : 'MOTIVAÇÃO'}
+          </button>
+          <input type="text" value="${escapeHtml(m.text)}" onchange="updateMotivationText(${idx}, this.value)" placeholder="Descreva a motivação ou distúrbio..." class="dg-input flex-1 px-2 py-1 rounded text-xs ${m.isDisorder ? 'text-crimsonGlow font-bold' : ''}" />
+          <button onclick="removeMotivation(${idx})" class="text-gray-500 hover:text-crimson px-1 text-xs font-mono">✕</button>
+        </div>
+      `).join('');
+    }
+
+    function renderSkills() {
+      const filter = (document.getElementById('skillSearchInput')?.value || '').toLowerCase().trim();
+      const grid = document.getElementById('skillsGrid');
+      const filtered = state.skills.filter(s => s.name.toLowerCase().includes(filter));
+
+      grid.innerHTML = filtered.map(sk => {
+        const isUnnatural = sk.id === 'nao_natural';
+        return `
+          <div class="bg-black/60 border ${isUnnatural ? 'border-crimson/60' : 'border-borderDark'} hover:border-gray-600 rounded px-2.5 py-1.5 flex items-center justify-between gap-1.5">
+            <div class="flex items-center gap-1.5 min-w-0 flex-1">
+              ${sk.noFailCheck
+                ? `<span class="w-4 text-center text-[10px] font-mono text-crimson" title="Não-Natural nunca marca falha">⊘</span>`
+                : `<input type="checkbox" ${sk.failed ? 'checked' : ''} onchange="toggleSkillFailed('${sk.id}', this.checked)" title="Marcar falha para evolução (+1d4% entre operações)" class="accent-amberTerm w-3.5 h-3.5 cursor-pointer shrink-0" />`
+              }
+              <button onclick="rollSkillOrStat('${escapeHtml(sk.name)}', ${sk.value}, '${sk.id}')" class="text-left font-mono text-xs truncate hover:text-phosphor transition ${isUnnatural ? 'text-crimsonGlow font-bold' : 'text-gray-200'}" title="Clique para rolar 1d100 contra ${sk.value}%">
+                ${escapeHtml(sk.name)}
+              </button>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <input type="number" min="0" max="99" value="${sk.value}" onchange="updateSkillValue('${sk.id}', this.value)" class="dg-input w-12 text-center py-0.5 rounded text-xs font-bold ${sk.value >= 50 ? 'text-phosphor' : 'text-white'}" />
+              <span class="text-[10px] font-mono text-gray-500">%</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderWeapons() {
+      const tbody = document.getElementById('weaponsTableBody');
+      if (!state.weapons.length) {
+        tbody.innerHTML = `<tr><td colspan="7" class="py-3 text-center text-gray-500 italic">Nenhuma arma registrada no dossiê.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = state.weapons.map((w, idx) => `
+        <tr class="hover:bg-white/[0.02]">
+          <td class="py-1.5 px-2">
+            <input type="text" value="${escapeHtml(w.name)}" onchange="updateWeapon(${idx}, 'name', this.value)" class="dg-input w-full px-2 py-1 rounded text-xs font-bold" />
+          </td>
+          <td class="py-1.5 px-2">
+            <input type="number" min="0" max="99" value="${w.skillPct}" onchange="updateWeapon(${idx}, 'skillPct', Number(this.value))" class="dg-input w-16 text-center py-1 rounded text-xs text-phosphor font-bold" />
+          </td>
+          <td class="py-1.5 px-2">
+            <input type="text" value="${escapeHtml(w.range)}" onchange="updateWeapon(${idx}, 'range', this.value)" class="dg-input w-16 text-center py-1 rounded text-xs" />
+          </td>
+          <td class="py-1.5 px-2">
+            <input type="text" value="${escapeHtml(w.damage)}" onchange="updateWeapon(${idx}, 'damage', this.value)" class="dg-input w-20 text-center py-1 rounded text-xs" />
+          </td>
+          <td class="py-1.5 px-2">
+            <input type="number" min="0" max="99" value="${w.lethality || 0}" onchange="updateWeapon(${idx}, 'lethality', Number(this.value))" class="dg-input w-16 text-center py-1 rounded text-xs text-crimsonGlow font-bold" />
+          </td>
+          <td class="py-1.5 px-2">
+            <input type="text" value="${escapeHtml(w.ammo)}" onchange="updateWeapon(${idx}, 'ammo', this.value)" class="dg-input w-16 text-center py-1 rounded text-xs" />
+          </td>
+          <td class="py-1.5 px-2 text-right whitespace-nowrap space-x-1">
+            <button onclick="rollWeaponAttack(${idx})" class="px-2.5 py-1 rounded bg-crimson hover:bg-crimsonGlow text-white font-bold text-[11px] shadow">
+              🎯 Atacar
+            </button>
+            <button onclick="removeWeapon(${idx})" class="text-gray-500 hover:text-crimson px-1">✕</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 6. MUTATION HANDLERS
+    // =========================================================================
+    function updateField(field, val) {
+      state[field] = val;
+      if (field === 'codename') {
+        const el = document.getElementById('terminalCallsignInput');
+        if (el) el.value = val;
+        broadcastPresence();
+      }
+      saveToStorage();
+    }
+
+    function updateTerminalCallsign(val) {
+      state.codename = val;
+      const sheetInput = document.querySelector('[data-field="codename"]');
+      if (sheetInput) sheetInput.value = val;
+      saveToStorage();
+      broadcastPresence();
+    }
+
+    function handlePhotoUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        state.photo = evt.target.result;
+        saveToStorage();
+        renderAll();
+        playSfx('stamp');
+        showToast('Retrato 3x4 anexado ao dossiê.', 'info');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function clearPhoto() {
+      state.photo = '';
+      saveToStorage();
+      renderAll();
+    }
+
+    function updateStat(key, val) {
+      state.stats[key] = Math.max(3, Math.min(18, Number(val) || 10));
+      saveToStorage();
+      renderStats();
+    }
+
+    function updateStatNote(key, val) {
+      state.statNotes[key] = val;
+      saveToStorage();
+    }
+
+    function updateDerived(key, val) {
+      state.derived[key] = Number(val) || 0;
+      saveToStorage();
+      renderDerived();
+    }
+
+    function recalcDerived(notify = false) {
+      const s = state.stats;
+      const hpMax = Math.ceil((Number(s.STR) + Number(s.CON)) / 2);
+      const wpMax = Number(s.POW);
+      const sanInit = Number(s.POW) * 5;
+      const bp = sanInit - Number(s.POW);
+      state.derived = {
+        hpCurrent: hpMax,
+        hpMax,
+        wpCurrent: wpMax,
+        wpMax,
+        sanCurrent: sanInit,
+        sanInitial: sanInit,
+        breakingPoint: bp
+      };
+      saveToStorage();
+      renderDerived();
+      if (notify) {
+        playSfx('type');
+        showToast('Atributos derivados recalculados a partir das notas base.', 'info');
+      }
+    }
+
+    function adjustSan(delta) {
+      playSfx('type');
+      const prev = Number(state.derived.sanCurrent);
+      const nonNat = state.skills.find(s => s.id === 'nao_natural')?.value || 0;
+      const maxSan = Math.max(0, 99 - Number(nonNat));
+      const next = Math.max(0, Math.min(maxSan, prev + delta));
+      state.derived.sanCurrent = next;
+      saveToStorage();
+      renderDerived();
+
+      if (delta <= -5) {
+        playSfx('fumble');
+        showToast('⚠️ PERDA DE 5+ SAN DE UMA VEZ: INSANIDADE TEMPORÁRIA!', 'danger');
+        postSystemRollToChat(`⚠️ INSANIDADE TEMPORÁRIA! Perdeu ${Math.abs(delta)} SAN de uma única vez (SAN atual: ${next}).`, 'danger');
+      } else if (delta < 0) {
+        postSystemRollToChat(`Perdeu ${Math.abs(delta)} SAN (SAN atual: ${next}).`, 'warn');
+      }
+    }
+
+    function triggerNewBreakingPoint() {
+      const curSan = Number(state.derived.sanCurrent);
+      const pow = Number(state.stats.POW);
+      const newBp = Math.max(0, curSan - pow);
+      state.derived.breakingPoint = newBp;
+      saveToStorage();
+      renderDerived();
+      playSfx('stamp');
+      showToast(`Novo Ponto de Ruptura definido em ${newBp} SAN. Registre um Distúrbio!`, 'danger');
+    }
+
+    function toggleAdaptation(type, idx, checked) {
+      playSfx('type');
+      if (!state.adaptation) {
+        state.adaptation = { violence: [false, false, false], helplessness: [false, false, false] };
+      }
+      state.adaptation[type][idx] = checked;
+      saveToStorage();
+      renderAdaptation();
+
+      if (state.adaptation[type].every(Boolean)) {
+        playSfx('stamp');
+        const label = type === 'violence' ? 'VIOLÊNCIA (perde 1d6 CAR e 1 Vínculo)' : 'DESADAPTAÇÃO (perde 1d6 POD)';
+        postSystemRollToChat(`🧠 ADAPTAÇÃO COMPLETA (3/3) A ${label}!`, 'warn');
+        showToast(`Adaptado a ${type === 'violence' ? 'Violência' : 'Desadaptação'}!`, 'warn');
+      }
+    }
+
+    function addBond() {
+      playSfx('type');
+      const cha = Number(state.stats.CHA) || 10;
+      state.bonds.push({ id: 'b_' + Date.now(), name: 'Novo Vínculo', score: cha, damaged: false });
+      saveToStorage();
+      renderBonds();
+    }
+
+    function updateBond(idx, key, val) {
+      state.bonds[idx][key] = val;
+      saveToStorage();
+      renderBonds();
+    }
+
+    function removeBond(idx) {
+      playSfx('type');
+      state.bonds.splice(idx, 1);
+      saveToStorage();
+      renderBonds();
+    }
+
+    function projectOntoBond(idx) {
+      const bond = state.bonds[idx];
+      if (!bond || Number(bond.score) <= 0) {
+        showToast('Este Vínculo já está rompido [0] e não pode absorver trauma!', 'danger');
+        return;
+      }
+      if (Number(state.derived.wpCurrent) <= 0) {
+        showToast('Sem Pontos de Vontade (PVO) suficientes para projetar trauma!', 'danger');
+        return;
+      }
+
+      const d4 = Math.floor(Math.random() * 4) + 1;
+      const wpSpent = Math.min(Number(state.derived.wpCurrent), d4);
+      const prevBondScore = Number(bond.score);
+      const nextBondScore = Math.max(0, prevBondScore - d4);
+
+      state.derived.wpCurrent = Math.max(0, Number(state.derived.wpCurrent) - wpSpent);
+      bond.score = nextBondScore;
+      bond.damaged = true;
+
+      saveToStorage();
+      renderDerived();
+      renderBonds();
+      playSfx('roll');
+
+      const brokenSuffix = nextBondScore === 0 ? ' ⚠️ VÍNCULO ROMPIDO PERMANENTEMENTE [0]!' : '';
+      const report = `⚡ PROJEÇÃO DE TRAUMA EM VÍNCULO: Rolou <strong>1d4 = ${d4}</strong>. Gastou <strong>${wpSpent} PVO</strong> para mitigar até <strong>${d4} de perda de SAN</strong>. Vínculo "<strong>${escapeHtml(bond.name)}</strong>" reduzido de ${prevBondScore} → <strong>${nextBondScore}</strong>.${brokenSuffix}`;
+
+      addChatEntry({
+        sender: getActiveCallsign(),
+        type: 'system',
+        title: 'RELATÓRIO DE PROJEÇÃO EM VÍNCULO',
+        body: report,
+        badge: nextBondScore === 0 ? 'fumble' : 'warn'
+      });
+
+      showToast(`Trauma projetado em ${bond.name} (-${d4})!`, 'warn');
+    }
+
+    function addMotivation() {
+      playSfx('type');
+      state.motivations.push({ id: 'm_' + Date.now(), text: 'Nova Motivação', isDisorder: false });
+      saveToStorage();
+      renderMotivations();
+    }
+
+    function toggleMotivationDisorder(idx) {
+      playSfx('stamp');
+      state.motivations[idx].isDisorder = !state.motivations[idx].isDisorder;
+      saveToStorage();
+      renderMotivations();
+    }
+
+    function updateMotivationText(idx, val) {
+      state.motivations[idx].text = val;
+      saveToStorage();
+    }
+
+    function removeMotivation(idx) {
+      playSfx('type');
+      state.motivations.splice(idx, 1);
+      saveToStorage();
+      renderMotivations();
+    }
+
+    function toggleSkillFailed(id, checked) {
+      playSfx('type');
+      const sk = state.skills.find(s => s.id === id);
+      if (sk && !sk.noFailCheck) {
+        sk.failed = checked;
+        saveToStorage();
+      }
+    }
+
+    function updateSkillValue(id, val) {
+      const sk = state.skills.find(s => s.id === id);
+      if (sk) {
+        sk.value = Math.max(0, Math.min(99, Number(val) || 0));
+        saveToStorage();
+        renderSkills();
+        if (id === 'nao_natural') renderDerived();
+      }
+    }
+
+    function addCustomSkill() {
+      playSfx('type');
+      const customName = `Especialidade #${state.skills.length - 35}`;
+      state.skills.push({
+        id: 'custom_' + Date.now(),
+        name: customName,
+        value: 20,
+        failed: false,
+        noFailCheck: false
+      });
+      saveToStorage();
+      renderSkills();
+      showToast('Especialidade adicionada no final da lista.', 'info');
+    }
+
+    function improveCheckedSkills() {
+      const checked = state.skills.filter(s => s.failed && !s.noFailCheck);
+      if (!checked.length) {
+        showToast('Nenhuma perícia marcada com falha [✓] para evoluir.', 'warn');
+        return;
+      }
+      const gains = [];
+      checked.forEach(sk => {
+        const d4 = Math.floor(Math.random() * 4) + 1;
+        sk.value = Math.min(99, Number(sk.value) + d4);
+        sk.failed = false;
+        gains.push(`${sk.name} +${d4}% (${sk.value}%)`);
+      });
+      saveToStorage();
+      renderSkills();
+      playSfx('crit');
+      postSystemRollToChat(`📈 EVOLUÇÃO ENTRE OPERAÇÕES ("O LAR"): ${gains.join(' | ')}`, 'success');
+      showToast(`${checked.length} perícia(s) evoluída(s) com +1d4%!`, 'info');
+    }
+
+    function addWeapon() {
+      playSfx('type');
+      state.weapons.push({
+        id: 'w_' + Date.now(),
+        name: 'Nova Arma',
+        skillPct: 40,
+        range: '15m',
+        damage: '1d10',
+        lethality: 0,
+        ammo: '10/10'
+      });
+      saveToStorage();
+      renderWeapons();
+    }
+
+    function updateWeapon(idx, key, val) {
+      state.weapons[idx][key] = val;
+      saveToStorage();
+    }
+
+    function removeWeapon(idx) {
+      playSfx('type');
+      state.weapons.splice(idx, 1);
+      saveToStorage();
+      renderWeapons();
+    }
+
+    // =========================================================================
+    // 7. DELTA GREEN DICE ENGINE (d100, DOUBLES, LETHALITY %, SANITY)
+    // =========================================================================
+    function evaluateD100(roll, target) {
+      const isDouble = (roll % 11 === 0 && roll !== 100);
+      if (roll === 1 || (isDouble && roll <= target)) {
+        return { outcome: 'SUCESSO CRÍTICO', code: 'crit', success: true };
+      }
+      if (roll === 100 || (isDouble && roll > target)) {
+        return { outcome: 'DESASTRE (FALHA CRÍTICA)', code: 'fumble', success: false };
+      }
+      if (roll <= target) {
+        return { outcome: 'SUCESSO', code: 'success', success: true };
+      }
+      return { outcome: 'FALHA', code: 'fail', success: false };
+    }
+
+    function rollD100() {
+      return Math.floor(Math.random() * 100) + 1;
+    }
+
+    function calculateLethalityRoll(lethalityPct, isCriticalHit = false) {
+      const lethRoll = rollD100();
+      const target = Number(lethalityPct) || 0;
+      // In Delta Green, 00 = 100 (tens=10, ones=10 => 20 damage). Otherwise tens digit + ones digit (where 0 in ones = 10).
+      const tens = lethRoll === 100 ? 10 : Math.floor(lethRoll / 10);
+      const ones = lethRoll === 100 ? 10 : (lethRoll % 10 === 0 ? 10 : lethRoll % 10);
+      const baseNonLethalDmg = tens + ones;
+      const finalDmg = isCriticalHit ? baseNonLethalDmg * 2 : baseNonLethalDmg;
+      const isLethal = lethRoll <= target;
+
+      return {
+        lethRoll,
+        target,
+        isLethal,
+        tens,
+        ones,
+        finalDmg
+      };
+    }
+
+    function parseAndRollDiceExpr(expr) {
+      const clean = expr.replace(/\s+/g, '').toLowerCase();
+      const match = clean.match(/^(\d+)d(\d+)([+-]\d+)?$/);
+      if (!match) return null;
+      const count = Math.min(20, Math.max(1, parseInt(match[1], 10)));
+      const sides = Math.min(1000, Math.max(2, parseInt(match[2], 10)));
+      const mod = match[3] ? parseInt(match[3], 10) : 0;
+      const rolls = [];
+      let sum = 0;
+      for (let i = 0; i < count; i++) {
+        const r = Math.floor(Math.random() * sides) + 1;
+        rolls.push(r);
+        sum += r;
+      }
+      return { total: Math.max(0, sum + mod), rolls, mod, expr: clean };
+    }
+
+    function rollSkillOrStat(label, targetPct, skillId = null) {
+      const target = Number(targetPct) || 0;
+      const roll = rollD100();
+      const res = evaluateD100(roll, target);
+      const margin = target - roll;
+
+      if (res.code === 'crit') playSfx('crit');
+      else if (res.code === 'fumble') playSfx('fumble');
+      else playSfx('roll');
+
+      let autoMarked = false;
+      if (!res.success && skillId && skillId !== 'nao_natural') {
+        const sk = state.skills.find(s => s.id === skillId);
+        if (sk && !sk.failed) {
+          sk.failed = true;
+          autoMarked = true;
+          saveToStorage();
+          renderSkills();
+        }
+      }
+
+      const rollStr = String(roll).padStart(2, '0');
+      const marginStr = margin >= 0 ? `Margem: +${margin}` : `Margem: ${margin}`;
+      const detail = `Rolou <strong>${rollStr}</strong> vs <strong>${target}%</strong> (${marginStr}) → <strong>${res.outcome}</strong>${autoMarked ? ' <span class="text-amberTerm">[Falha ✓]</span>' : ''}`;
+
+      addChatEntry({
+        sender: getActiveCallsign(),
+        type: 'roll',
+        title: `TESTE: ${label.toUpperCase()}`,
+        body: detail,
+        badge: res.code
+      });
+    }
+
+    function rollWeaponAttack(idx) {
+      const w = state.weapons[idx];
+      if (!w) return;
+      const target = Number(w.skillPct) || 0;
+      const roll = rollD100();
+      const res = evaluateD100(roll, target);
+
+      if (res.code === 'crit') playSfx('crit');
+      else if (res.code === 'fumble') playSfx('fumble');
+      else playSfx('roll');
+
+      let dmgHtml = '';
+      if (res.success) {
+        if (Number(w.lethality) > 0) {
+          const leth = calculateLethalityRoll(w.lethality, res.code === 'crit');
+          if (leth.isLethal) {
+            dmgHtml = `<br/>☠️ <strong>LETALIDADE (${leth.target}%):</strong> Rolou <strong>${String(leth.lethRoll).padStart(2, '0')}</strong> → <span class="text-crimsonGlow font-bold">MORTE INSTANTÂNEA!</span> (ou <strong>${leth.finalDmg} PV</strong> contra criaturas Não-Naturais)`;
+          } else {
+            dmgHtml = `<br/>💥 <strong>LETALIDADE (${leth.target}%):</strong> Rolou <strong>${String(leth.lethRoll).padStart(2, '0')}</strong> (Falhou na Letalidade) → Dano = ${leth.tens}+${leth.ones} = <strong>${leth.finalDmg} PV</strong>${res.code === 'crit' ? ' (Crítico ×2!)' : ''}`;
+          }
+        } else if (w.damage && w.damage !== '—') {
+          const parsed = parseAndRollDiceExpr(w.damage);
+          if (parsed) {
+            const finalDmg = res.code === 'crit' ? parsed.total * 2 : parsed.total;
+            dmgHtml = `<br/>💥 <strong>DANO (${w.damage}):</strong> [${parsed.rolls.join('+')}] = <strong>${finalDmg} PV</strong>${res.code === 'crit' ? ' (Crítico ×2!)' : ''}`;
+          }
+        }
+      }
+
+      addChatEntry({
+        sender: getActiveCallsign(),
+        type: 'roll',
+        title: `ATAQUE: ${w.name.toUpperCase()}`,
+        body: `Rolou <strong>${String(roll).padStart(2, '0')}</strong> vs <strong>${target}%</strong> → <strong>${res.outcome}</strong>${dmgHtml}`,
+        badge: res.code
+      });
+    }
+
+    function rollGenericDie(sides) {
+      playSfx('roll');
+      const val = Math.floor(Math.random() * sides) + 1;
+      addChatEntry({
+        sender: getActiveCallsign(),
+        type: 'roll',
+        title: `ROLAGEM 1d${sides}`,
+        body: `Resultado: <strong class="text-base text-white">${val}</strong>`,
+        badge: 'neutral'
+      });
+    }
+
+    function rollSanityCheckWidget() {
+      const passExpr = (document.getElementById('sanPassInput').value || '0').trim();
+      const failExpr = (document.getElementById('sanFailInput').value || '1d6').trim();
+      const trigger = document.getElementById('sanTriggerSelect').value;
+      const curSan = Number(state.derived.sanCurrent);
+
+      // Check adaptation immunity
+      if (trigger === 'Violência' && state.adaptation?.violence?.every(Boolean)) {
+        playSfx('type');
+        addChatEntry({
+          sender: getActiveCallsign(),
+          type: 'system',
+          title: `TESTE DE SANIDADE (${trigger.toUpperCase()})`,
+          body: `🛡️ <strong>IMUNE (ADAPTADO A VIOLÊNCIA 3/3):</strong> O Agente não perde SAN por fontes comuns de Violência.`,
+          badge: 'info'
+        });
+        return;
+      }
+      if (trigger === 'Desadaptação' && state.adaptation?.helplessness?.every(Boolean)) {
+        playSfx('type');
+        addChatEntry({
+          sender: getActiveCallsign(),
+          type: 'system',
+          title: `TESTE DE SANIDADE (${trigger.toUpperCase()})`,
+          body: `🛡️ <strong>IMUNE (ADAPTADO A DESADAPTAÇÃO 3/3):</strong> O Agente não perde SAN por Impotência/Isolamento.`,
+          badge: 'info'
+        });
+        return;
+      }
+
+      const r = rollD100();
+      const res = evaluateD100(r, curSan);
+      playSfx(res.success ? 'roll' : 'fumble');
+
+      const chosenExpr = res.success ? passExpr : failExpr;
+      let loss = 0;
+      if (/^\d+$/.test(chosenExpr)) {
+        loss = Number(chosenExpr);
+      } else {
+        const parsed = parseAndRollDiceExpr(chosenExpr);
+        loss = parsed ? parsed.total : 1;
+      }
+
+      addChatEntry({
+        sender: getActiveCallsign(),
+        type: 'roll',
+        title: `TESTE DE SANIDADE [${trigger.toUpperCase()}] (${passExpr}/${failExpr})`,
+        body: `Rolou <strong>${String(r).padStart(2, '0')}</strong> vs SAN <strong>${curSan}%</strong> → <strong>${res.outcome}</strong>! Perda sugerida: <strong class="text-crimsonGlow">${loss} SAN</strong>.`,
+        badge: res.success ? 'success' : 'fumble',
+        sanLossSuggested: loss
+      });
+    }
+
+    function rollQuickLethality() {
+      const pct = Math.max(1, Math.min(99, Number(document.getElementById('quickLethalityInput').value) || 15));
+      const leth = calculateLethalityRoll(pct, false);
+      playSfx(leth.isLethal ? 'crit' : 'roll');
+
+      addChatEntry({
+        sender: getActiveCallsign(),
+        type: 'roll',
+        title: `SIMULADOR DE LETALIDADE (${pct}%)`,
+        body: leth.isLethal
+          ? `Rolou <strong>${String(leth.lethRoll).padStart(2, '0')}</strong> ≤ ${pct}% → <strong class="text-crimsonGlow">MORTE INSTANTÂNEA!</strong> (ou ${leth.finalDmg} PV em Não-Naturais)`
+          : `Rolou <strong>${String(leth.lethRoll).padStart(2, '0')}</strong> > ${pct}% (Sobreviveu) → Dano = ${leth.tens} + ${leth.ones} = <strong>${leth.finalDmg} PV</strong>.`,
+        badge: leth.isLethal ? 'fumble' : 'warn'
+      });
+    }
+
+    // =========================================================================
+    // 8. CO-OP SERVER "MISSÃO" (BROADCASTCHANNEL + LOCALSTORAGE FALLBACK)
+    // =========================================================================
+    let coopChannel = null;
+    let currentRoom = 'Missão';
+    let isConnected = false;
+    const peerId = 'peer_' + Math.random().toString(36).slice(2, 9);
+    const activePeers = new Map();
+    const LS_COOP_EVENT_KEY = 'dg_coop_bus_msg';
+
+    function joinCoopRoom() {
+      const input = document.getElementById('roomCodeInput');
+      const roomName = (input.value || 'Missão').trim() || 'Missão';
+      input.value = roomName;
+      currentRoom = roomName;
+      isConnected = true;
+
+      if (coopChannel) {
+        try { coopChannel.close(); } catch (e) {}
+      }
+
+      activePeers.clear();
+      activePeers.set(peerId, { name: getActiveCallsign(), lastSeen: Date.now() });
+
+      if ('BroadcastChannel' in window) {
+        coopChannel = new BroadcastChannel('dg_coop_room_' + roomName.toLowerCase());
+        coopChannel.onmessage = (event) => handleIncomingCoopMessage(event.data);
+      }
+
+      document.getElementById('connectionStatusDot').className = 'w-2.5 h-2.5 rounded-full bg-phosphor animate-pulse';
+      document.getElementById('connectionStatusText').textContent = `SALA: ${roomName.toUpperCase()}`;
+      document.getElementById('connectionStatusText').className = 'text-[10px] font-mono text-phosphor uppercase font-bold';
+
+      playSfx('type');
+      renderPeersList();
+      postSystemRollToChat(`📡 Conectado à sala criptografada "${roomName}".`, 'info', false);
+      broadcastPresence();
+    }
+
+    function leaveCoopRoom() {
+      if (!isConnected) {
+        joinCoopRoom();
+        return;
+      }
+      if (coopChannel) {
+        try { coopChannel.close(); } catch (e) {}
+        coopChannel = null;
+      }
+      isConnected = false;
+      activePeers.clear();
+      renderPeersList();
+
+      document.getElementById('connectionStatusDot').className = 'w-2.5 h-2.5 rounded-full bg-crimson';
+      document.getElementById('connectionStatusText').textContent = 'DESCONECTADO';
+      document.getElementById('connectionStatusText').className = 'text-[10px] font-mono text-crimsonGlow uppercase font-bold';
+      document.getElementById('onlineAgentsCount').textContent = '0 online';
+
+      playSfx('type');
+      postSystemRollToChat(`🔌 Desconectado da sala "${currentRoom}". Altere o código da sala ou clique em "Conectar" para retornar.`, 'warn', false);
+    }
+
+    function dispatchCoopPayload(payload) {
+      if (!isConnected) return;
+      payload.room = currentRoom.toLowerCase();
+      payload.senderPeerId = peerId;
+      if (coopChannel) {
+        coopChannel.postMessage(payload);
+      }
+      try {
+        localStorage.setItem(LS_COOP_EVENT_KEY, JSON.stringify({ ...payload, nonce: Math.random() }));
+      } catch (e) {}
+    }
+
+    window.addEventListener('storage', (e) => {
+      if (e.key === LS_COOP_EVENT_KEY && e.newValue && isConnected) {
+        try {
+          const data = JSON.parse(e.newValue);
+          if (data.senderPeerId !== peerId && data.room === currentRoom.toLowerCase()) {
+            handleIncomingCoopMessage(data);
+          }
+        } catch (err) {}
+      }
+    });
+
+    function broadcastPresence() {
+      if (!isConnected) return;
+      activePeers.set(peerId, { name: getActiveCallsign(), lastSeen: Date.now() });
+      renderPeersList();
+      dispatchCoopPayload({
+        kind: 'presence',
+        peerId,
+        agentName: getActiveCallsign(),
+        ts: Date.now()
+      });
+    }
+
+    function handleIncomingCoopMessage(data) {
+      if (!data || !isConnected) return;
+      if (data.kind === 'presence') {
+        const isNew = !activePeers.has(data.peerId);
+        activePeers.set(data.peerId, { name: data.agentName, lastSeen: Date.now() });
+        renderPeersList();
+        if (isNew) {
+          dispatchCoopPayload({
+            kind: 'presence_ack',
+            peerId,
+            agentName: getActiveCallsign(),
+            ts: Date.now()
+          });
+        }
+      } else if (data.kind === 'presence_ack') {
+        activePeers.set(data.peerId, { name: data.agentName, lastSeen: Date.now() });
+        renderPeersList();
+      } else if (data.kind === 'chat_entry') {
+        renderChatEntryDOM(data.entry);
+        playSfx('type');
+      }
+    }
+
+    function renderPeersList() {
+      const container = document.getElementById('connectedPeersList');
+      const countEl = document.getElementById('onlineAgentsCount');
+      const entries = Array.from(activePeers.values());
+      countEl.textContent = `${entries.length} online`;
+      container.innerHTML = entries.map(p => `
+        <span class="px-2 py-0.5 rounded bg-phosphor/10 border border-phosphor/30 text-phosphor truncate max-w-[140px]">
+          ● ${escapeHtml(p.name)}
+        </span>
+      `).join('');
+    }
+
+    function sendChatMessage() {
+      const input = document.getElementById('chatMessageInput');
+      const raw = input.value.trim();
+      if (!raw) return;
+      input.value = '';
+
+      // Support dice expressions directly in chat input (e.g. 2d6+2)
+      const parsed = parseAndRollDiceExpr(raw);
+      if (parsed) {
+        playSfx('roll');
+        addChatEntry({
+          sender: getActiveCallsign(),
+          type: 'roll',
+          title: `ROLAGEM (${parsed.expr})`,
+          body: `[${parsed.rolls.join(', ')}] ${parsed.mod ? (parsed.mod > 0 ? `+ ${parsed.mod}` : `- ${Math.abs(parsed.mod)}`) : ''} = <strong class="text-base text-white">${parsed.total}</strong>`,
+          badge: 'neutral'
+        });
+        return;
+      }
+
+      playSfx('type');
+      addChatEntry({
+        sender: getActiveCallsign(),
+        type: 'chat',
+        title: 'TRANSMISSÃO DE CAMPO',
+        body: escapeHtml(raw),
+        badge: 'neutral'
+      });
+    }
+
+    function postSystemRollToChat(text, badge = 'info', broadcast = true) {
+      addChatEntry({
+        sender: getActiveCallsign(),
+        type: 'system',
+        title: 'REGISTRO OPERACIONAL',
+        body: text,
+        badge
+      }, broadcast);
+    }
+
+    function addChatEntry(entry, broadcast = true) {
+      entry.timestamp = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      renderChatEntryDOM(entry);
+      if (broadcast && isConnected) {
+        dispatchCoopPayload({ kind: 'chat_entry', entry });
+      }
+    }
+
+    function renderChatEntryDOM(entry) {
+      const feed = document.getElementById('chatLogFeed');
+      const borderMap = {
+        crit: 'border-phosphor bg-phosphor/10',
+        success: 'border-phosphor/60 bg-black/75',
+        fail: 'border-amberTerm/60 bg-black/75',
+        fumble: 'border-crimson bg-crimson/15',
+        danger: 'border-crimson bg-crimson/15',
+        warn: 'border-amberTerm/70 bg-amberTerm/10',
+        info: 'border-borderDark bg-black/60',
+        neutral: 'border-borderDark bg-black/75'
+      };
+      const titleColorMap = {
+        crit: 'text-phosphor',
+        success: 'text-phosphor',
+        fail: 'text-amberTerm',
+        fumble: 'text-crimsonGlow',
+        danger: 'text-crimsonGlow',
+        warn: 'text-amberTerm',
+        info: 'text-gray-400',
+        neutral: 'text-gray-300'
+      };
+
+      const div = document.createElement('div');
+      div.className = `p-2.5 rounded border ${borderMap[entry.badge] || borderMap.neutral} roll-flash`;
+
+      let actionBtnHtml = '';
+      if (entry.sanLossSuggested && entry.sanLossSuggested > 0) {
+        actionBtnHtml = `
+          <div class="mt-1.5 pt-1.5 border-t border-white/10 flex gap-2">
+            <button onclick="adjustSan(-${entry.sanLossSuggested})" class="px-2 py-0.5 rounded bg-crimson hover:bg-crimsonGlow text-white text-[10px] font-bold">
+              Aplicar −${entry.sanLossSuggested} SAN na Ficha
+            </button>
+          </div>
+        `;
+      }
+
+      div.innerHTML = `
+        <div class="flex items-center justify-between text-[10px] text-gray-400 mb-0.5">
+          <span class="font-bold text-white truncate max-w-[175px]">${escapeHtml(entry.sender)}</span>
+          <span>${entry.timestamp}</span>
+        </div>
+        <div class="text-[10px] font-bold uppercase tracking-wider ${titleColorMap[entry.badge] || 'text-gray-300'} mb-0.5">
+          ${entry.title}
+        </div>
+        <div class="text-gray-200 leading-snug">${entry.body}</div>
+        ${actionBtnHtml}
+      `;
+      feed.appendChild(div);
+      feed.scrollTop = feed.scrollHeight;
+    }
+
+    // =========================================================================
+    // 9. CHARACTER GENERATOR TAB LOGIC
+    // =========================================================================
+    function initGeneratorControls() {
+      const profSel = document.getElementById('genProfessionSelect');
+      if (profSel) {
+        profSel.innerHTML = PROFESSIONS.map(p => `<option value="${p.id}">${p.name} (${p.bonds} Vínculos)</option>`).join('');
+      }
+      const pkgSel = document.getElementById('genBonusPackageSelect');
+      if (pkgSel) {
+        pkgSel.innerHTML = BONUS_PACKAGES.map(b => `<option value="${b.id}">${b.name}</option>`).join('');
+      }
+      updateGenPreview();
+    }
+
+    function randomizeGenIdentity() {
+      playSfx('type');
+      const samples = [
+        { name: 'Kowalski, Victor', code: 'FALCÃO' },
+        { name: 'Reyes, Sofia', code: 'SPECTRE' },
+        { name: 'Holloway, Arthur', code: 'CORUJA' },
+        { name: 'Chen, Mei-Ling', code: 'ECO' },
+        { name: 'Thorne, Caleb', code: 'LOBO' },
+        { name: 'Moreau, Claire', code: 'SOMBRA' },
+        { name: 'Sato, Kenji', code: 'RADAR' }
+      ];
+      const pick = samples[Math.floor(Math.random() * samples.length)];
+      document.getElementById('genNameInput').value = pick.name;
+      document.getElementById('genCodenameInput').value = pick.code;
+    }
+
+    function rollGenStats4d6() {
+      playSfx('roll');
+      const keys = ['STR', 'CON', 'DEX', 'INT', 'POW', 'CHA'];
+      keys.forEach(k => {
+        const rolls = [1, 2, 3, 4].map(() => Math.floor(Math.random() * 6) + 1).sort((a, b) => a - b);
+        document.getElementById('gen_' + k).value = rolls[1] + rolls[2] + rolls[3];
+      });
+      updateGenPreview();
+    }
+
+    function applyGenArray(type) {
+      playSfx('type');
+      const arrays = {
+        balanced: [12, 12, 11, 13, 13, 11],
+        specialist: [10, 11, 13, 15, 13, 10],
+        operational: [14, 14, 13, 11, 11, 9]
+      };
+      const vals = arrays[type] || arrays.balanced;
+      ['STR', 'CON', 'DEX', 'INT', 'POW', 'CHA'].forEach((k, i) => {
+        document.getElementById('gen_' + k).value = vals[i];
+      });
+      updateGenPreview();
+    }
+
+    function updateGenPreview() {
+      const keys = ['STR', 'CON', 'DEX', 'INT', 'POW', 'CHA'];
+      const st = {};
+      let total = 0;
+      keys.forEach(k => {
+        const v = Number(document.getElementById('gen_' + k)?.value) || 10;
+        st[k] = v;
+        total += v;
+      });
+      const totalEl = document.getElementById('genPointsTotal');
+      if (totalEl) totalEl.textContent = total;
+
+      const prof = PROFESSIONS.find(p => p.id === document.getElementById('genProfessionSelect')?.value) || PROFESSIONS[0];
+      const pkg = BONUS_PACKAGES.find(b => b.id === document.getElementById('genBonusPackageSelect')?.value) || BONUS_PACKAGES[0];
+
+      const hp = Math.ceil((st.STR + st.CON) / 2);
+      const wp = st.POW;
+      const san = (st.POW * 5) - (pkg.isVeteran ? 5 : 0);
+      const bp = san - st.POW;
+
+      const box = document.getElementById('genPreviewBox');
+      if (box) {
+        box.innerHTML = `
+          <div class="text-white font-bold uppercase mb-1">Resumo do Novo Dossiê:</div>
+          <div>• <strong>Derivados:</strong> PV Máx: <span class="text-white">${hp}</span> | PVO Máx: <span class="text-amberTerm">${wp}</span> | SAN Inicial: <span class="text-crimsonGlow">${san}</span> | Ponto de Ruptura: <span class="text-white">${bp}</span></div>
+          <div>• <strong>Vínculos Iniciais:</strong> ${prof.bonds} vínculos com pontuação base <strong>${st.CHA}</strong> (CAR)</div>
+          <div>• <strong>Equipamento Padrão:</strong> ${prof.gear}</div>
+        `;
+      }
+    }
+
+    function finalizeGeneratedAgent() {
+      const keys = ['STR', 'CON', 'DEX', 'INT', 'POW', 'CHA'];
+      const stats = {};
+      keys.forEach(k => {
+        stats[k] = Math.max(3, Math.min(18, Number(document.getElementById('gen_' + k).value) || 10));
+      });
+
+      const prof = PROFESSIONS.find(p => p.id === document.getElementById('genProfessionSelect').value) || PROFESSIONS[0];
+      const pkg = BONUS_PACKAGES.find(b => b.id === document.getElementById('genBonusPackageSelect').value) || BONUS_PACKAGES[0];
+      const employer = document.getElementById('genEmployerSelect').value;
+      const agentName = document.getElementById('genNameInput').value.trim() || 'Agente Recruta';
+      const codename = document.getElementById('genCodenameInput').value.trim() || 'RECRUTA';
+      const initMotivation = document.getElementById('genMotivationInput').value.trim() || 'Cumprir a missão da Delta Green';
+
+      const skills = BASE_SKILLS.map(s => ({
+        id: s.id,
+        name: s.name,
+        value: prof.skills[s.id] !== undefined ? prof.skills[s.id] : s.base,
+        failed: false,
+        noFailCheck: !!s.noFailCheck
+      }));
+
+      Object.entries(prof.skills).forEach(([skId, skVal]) => {
+        if (!skills.find(s => s.id === skId)) {
+          const prettyName = skId.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
+          skills.push({ id: skId, name: prettyName, value: skVal, failed: false, noFailCheck: false });
+        }
+      });
+
+      pkg.skills.forEach(skId => {
+        let targetSk = skills.find(s => s.id === skId);
+        if (!targetSk) {
+          const prettyName = skId.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
+          targetSk = { id: skId, name: prettyName, value: 0, failed: false, noFailCheck: false };
+          skills.push(targetSk);
+        }
+        targetSk.value = Math.min(80, targetSk.value + 20);
+      });
+
+      if (pkg.isVeteran) {
+        const nonNat = skills.find(s => s.id === 'nao_natural');
+        if (nonNat) nonNat.value += 10;
+      }
+
+      const hpMax = Math.ceil((stats.STR + stats.CON) / 2);
+      const wpMax = stats.POW;
+      const sanInit = (stats.POW * 5) - (pkg.isVeteran ? 5 : 0);
+      const bp = sanInit - stats.POW;
+
+      const sampleRelations = ['Cônjuge / Parceiro(a)', 'Irmão / Irmã', 'Mentor / Oficial Superior', 'Amigo de Infância'];
+      const bonds = [];
+      for (let i = 0; i < prof.bonds; i++) {
+        bonds.push({
+          id: 'b_' + Date.now() + '_' + i,
+          name: sampleRelations[i] || `Vínculo #${i + 1}`,
+          score: stats.CHA,
+          damaged: false
+        });
+      }
+
+      const newAgent = {
+        id: 'agent_' + Date.now(),
+        name: agentName,
+        codename,
+        profession: prof.name.split('(')[0].trim(),
+        employer,
+        nationality: 'Norte-americana',
+        ageSex: `${28 + Math.floor(Math.random() * 16)} / —`,
+        education: `Formação especializada — ${prof.name.split('(')[0].trim()}`,
+        photo: '',
+        stats,
+        statNotes: {
+          STR: stats.STR <= 8 ? 'Constituição franzina' : (stats.STR >= 13 ? 'Força física notável' : ''),
+          CON: stats.CON <= 8 ? 'Saúde frágil' : (stats.CON >= 13 ? 'Resistência incansável' : ''),
+          DEX: stats.DEX <= 8 ? 'Desajeitado' : (stats.DEX >= 13 ? 'Reflexos felinos' : ''),
+          INT: stats.INT <= 8 ? 'Lento sob pressão' : (stats.INT >= 13 ? 'Raciocínio aguçado' : ''),
+          POW: stats.POW <= 8 ? 'Vontade vacilante' : (stats.POW >= 13 ? 'Mente blindada' : ''),
+          CHA: stats.CHA <= 8 ? 'Reservado / Áspero' : (stats.CHA >= 13 ? 'Presença magnética' : '')
+        },
+        derived: {
+          hpCurrent: hpMax,
+          hpMax,
+          wpCurrent: wpMax,
+          wpMax,
+          sanCurrent: sanInit,
+          sanInitial: sanInit,
+          breakingPoint: bp
+        },
+        adaptation: {
+          violence: [false, false, false],
+          helplessness: [false, false, false]
+        },
+        bonds,
+        motivations: [
+          { id: 'm1', text: initMotivation, isDisorder: false },
+          { id: 'm2', text: 'Proteger meus Vínculos da verdade sobre o Não-Natural', isDisorder: false }
+        ],
+        skills,
+        weapons: [
+          { id: 'w1', name: 'Pistola de Serviço (9mm)', skillPct: skills.find(s => s.id === 'armas_fogo')?.value || 20, range: '20m', damage: '1d10', lethality: 0, ammo: '15/15' }
+        ],
+        wounds: 'Sem ferimentos registrados.',
+        gear: prof.gear,
+        notes: pkg.isVeteran ? 'Veterano da Delta Green: já testemunhou o Não-Natural anteriormente.' : 'Recruta recém-integrado à Célula operacional.'
+      };
+
+      state = newAgent;
+      savedAgents.unshift(newAgent);
+      saveToStorage();
+      renderAll();
+      broadcastPresence();
+      playSfx('stamp');
+      switchMainTab('dossier');
+      postSystemRollToChat(`📁 NOVO DOSSIÊ ATIVADO: Agente <strong>${escapeHtml(newAgent.name)}</strong> (Codinome: <strong>${escapeHtml(codename)}</strong>) — ${escapeHtml(newAgent.profession)}.`, 'info');
+      showToast(`Dossiê de ${newAgent.name} carimbado e carregado!`, 'info');
+    }
+
+    // =========================================================================
+    // 10. DIDACTIC TECHNICAL APPENDICES CONTENT
+    // =========================================================================
+    const APPENDIX_SECTIONS = {
+      core: `
+        <div class="space-y-3 font-mono text-xs">
+          <h3 class="font-typewriter text-base text-phosphor uppercase">1. TESTES, CRÍTICOS & DESASTRES (REGRA DOS DÍGITOS DUPLOS)</h3>
+          <p>Sempre que tentar uma ação arriscada sob pressão, role <strong>1d100</strong> (dezenas e unidades; <code>00</code> equivale a 100).</p>
+          <ul class="list-disc pl-5 space-y-1.5 text-gray-300">
+            <li><strong class="text-phosphor">Sucesso:</strong> Resultado <strong>≤ à pontuação</strong> da Perícia (ou Atributo × 5%).</li>
+            <li><strong class="text-phosphor">Sucesso Crítico:</strong> Resultado <strong>01</strong>, ou qualquer número com <strong>dígitos iguais (11, 22, 33, 44, 55, 66, 77, 88, 99)</strong> que seja <strong>≤ à sua pontuação</strong>.</li>
+            <li><strong class="text-amberTerm">Falha:</strong> Resultado <strong>> à pontuação</strong>. Marque a caixa <code>[✓]</code> ao lado da perícia (exceto <em>Não-Natural</em>) para evoluí-la entre missões.</li>
+            <li><strong class="text-crimsonGlow">Desastre (Falha Crítica):</strong> Resultado <strong>100</strong>, ou qualquer número com <strong>dígitos iguais (11 a 99)</strong> que seja <strong>> à sua pontuação</strong>.</li>
+          </ul>
+          <div class="bg-dossierLight border border-borderDark p-3 rounded">
+            <strong class="text-white">Exemplo Prático:</strong> Com <em>Armas de Fogo 50%</em>: tirar <code>01</code>, <code>11</code>, <code>22</code>, <code>33</code> ou <code>44</code> é <strong>Sucesso Crítico</strong>. Tirar <code>55</code>, <code>66</code>, <code>77</code>, <code>88</code>, <code>99</code> ou <code>100</code> é <strong>Desastre</strong>!
+          </div>
+        </div>
+      `,
+      sanity: `
+        <div class="space-y-3 font-mono text-xs">
+          <h3 class="font-typewriter text-base text-crimsonGlow uppercase">2. SANIDADE, PONTO DE RUPTURA, VÍNCULOS & ADAPTAÇÃO</h3>
+          <ul class="list-disc pl-5 space-y-1.5 text-gray-300">
+            <li><strong class="text-white">Teste de Sanidade:</strong> Role 1d100 ≤ SAN Atual. Você perde o valor à esquerda da barra se passar, ou à direita se falhar (ex: <code>1/1d6</code>).</li>
+            <li><strong class="text-crimsonGlow">Insanidade Temporária (5+ SAN):</strong> Perder <strong>5 ou mais pontos de SAN de uma vez</strong> causa um surto imediato (Fugir, Lutar freneticamente ou Paralisar).</li>
+            <li><strong class="text-amberTerm">Projeção em Vínculos:</strong> Ao perder SAN, você pode gastar <strong>1d4 PVO</strong> para suprimir o horror e reduzir a perda de SAN pelo mesmo valor. Em troca, subtraia esse mesmo <strong>1d4</strong> de um <strong>Vínculo</strong> ativo (descontando seu trauma nas pessoas que ama). Se um Vínculo chegar a <strong>0</strong>, ele é rompido permanentemente.</li>
+            <li><strong class="text-crimsonGlow">Ponto de Ruptura (PR = SAN Inicial − POD):</strong> Ao atingir ou cair abaixo do PR, o Agente ganha um <strong>Distúrbio</strong> permanente (substituindo uma Motivação) e recalcula um novo PR (<code>SAN Atual − POD</code>).</li>
+            <li><strong class="text-white">Adaptação ao Trauma (Violência vs. Desadaptação):</strong> Cada vez que perder SAN por <em>Violência</em> ou <em>Desadaptação (Impotência)</em> sem ficar insano, marque 1 caixa na trilha. Ao completar <strong>3/3</strong>, você fica <strong>imune</strong> a perdas de SAN daquela fonte comum, mas sofre uma cicatriz permanente: <strong>−1d6 CAR</strong> (e −1d6 num Vínculo) para Violência, ou <strong>−1d6 POD</strong> para Desadaptação.</li>
+          </ul>
+        </div>
+      `,
+      combat: `
+        <div class="space-y-3 font-mono text-xs">
+          <h3 class="font-typewriter text-base text-amberTerm uppercase">3. COMBATE, COBERTURA & REGRA DE LETALIDADE %</h3>
+          <ul class="list-disc pl-5 space-y-1.5 text-gray-300">
+            <li><strong class="text-white">Ações e Defesa:</strong> No seu turno, você executa 1 ação. Você pode gastar sua ação para <strong>Esquivar</strong> ou <strong>Contra-Atacar</strong> (em combate corpo a corpo). Contra tiros, só é possível esquivar mergulhando atrás de <strong>Cobertura</strong>.</li>
+            <li><strong class="text-crimsonGlow">Armas com Letalidade % (Explosivos, Rajadas, Armas Pesadas):</strong> Em vez de dados comuns de dano, possuem uma porcentagem (ex: <code>Granada M67 — Letalidade 15%</code>):
+              <br/>→ Após acertar o ataque, role <strong>1d100</strong> contra a Letalidade %:
+              <br/>→ Se rolar <strong>≤ Letalidade %</strong>: Um alvo humano é reduzido a <strong>0 PV (Morte Instantânea)</strong>!
+              <br/>→ Se rolar <strong>> Letalidade %</strong>: O alvo sobrevive à explosão direta, mas sofre dano igual à <strong>soma dos dois dígitos do d100</strong>.</li>
+          </ul>
+          <div class="bg-dossierLight border border-borderDark p-3 rounded">
+            <strong class="text-white">Exemplo Numérico de Letalidade (15%):</strong> Você acerta uma granada (15%) e rola <code>47</code> no teste de Letalidade. Como 47 > 15%, não é morte instantânea, mas o alvo sofre <code>4 + 7 = 11 PV</code> de dano! (Nota: <code>0</code> no dado de unidade vale 10; rolar <code>00</code> equivale a <code>10 + 10 = 20 PV</code>).
+          </div>
+        </div>
+      `,
+      home: `
+        <div class="space-y-3 font-mono text-xs">
+          <h3 class="font-typewriter text-base text-phosphor uppercase">4. ENTRE OPERAÇÕES ("O LAR")</h3>
+          <p>Entre uma Noite de Ópera e outra, os Agentes tentam reconstruir suas vidas civis e ocultar rastros:</p>
+          <ul class="list-disc pl-5 space-y-1.5 text-gray-300">
+            <li><strong class="text-phosphor">Evolução de Perícias:</strong> Para cada perícia marcada com falha <code>[✓]</code> durante a missão, role <strong>+1d4%</strong> (use o botão <em>"Evoluir Perícias Marcadas (+1d4%)"</em> na ficha).</li>
+            <li><strong class="text-white">Fortalecer Vínculos:</strong> Teste <code>CAR × 5%</code> para recuperar <code>1d4</code> (ou <code>1d6</code> no crítico) em um Vínculo danificado.</li>
+            <li><strong class="text-white">Terapia / Psicoterapia:</strong> Faça tratamento psiquiátrico (teste de <em>Psicoterapia</em>) para recuperar <code>1d4 SAN</code> (ou <code>1d6</code> no crítico) e controlar Distúrbios.</li>
+            <li><strong class="text-white">Estudar o Não-Natural / Encobrir Rastros:</strong> Use <em>Ocultismo</em>, <em>Ciência</em> ou <em>Burocracia</em> para decifrar tomos anômalos ou apagar evidências federais da operação.</li>
+          </ul>
+        </div>
+      `,
+      agencies: `
+        <div class="space-y-3 font-mono text-xs">
+          <h3 class="font-typewriter text-base text-amberTerm uppercase">5. AGÊNCIAS FEDERAIS & FERRAMENTAS DE TRABALHO</h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-gray-300">
+            <div class="bg-dossierLight border border-borderDark p-2.5 rounded">
+              <strong class="text-white">FBI (Federal Bureau of Investigation)</strong>
+              <p class="mt-1">Jurisdição federal ampla em crimes interestaduais, terrorismo e contrainteligência. Ferramentas: mandados federais, laboratórios forenses de Quantico e bancos de dados criminais.</p>
+            </div>
+            <div class="bg-dossierLight border border-borderDark p-2.5 rounded">
+              <strong class="text-white">DEA, ICE/HSI & USMS</strong>
+              <p class="mt-1"><strong>DEA:</strong> Narcotráfico e cartéis. <strong>ICE/HSI:</strong> Alfândega, fronteiras e contrabando internacional. <strong>USMS:</strong> Captura de fugitivos federais e proteção a testemunhas.</p>
+            </div>
+            <div class="bg-dossierLight border border-borderDark p-2.5 rounded">
+              <strong class="text-white">CIA & Departamento de Estado (DOS/DSS)</strong>
+              <p class="mt-1"><strong>CIA:</strong> Inteligência externa e operações clandestinas (SAD). <strong>DSS:</strong> Segurança Diplomática em embaixadas e operações no exterior.</p>
+            </div>
+            <div class="bg-dossierLight border border-borderDark p-2.5 rounded">
+              <strong class="text-white">CDC & EPA (Segurança Pública)</strong>
+              <p class="mt-1"><strong>CDC:</strong> Quarentenas, surtos biológicos e patógenos anômalos. <strong>EPA (CID):</strong> Crimes ambientais, contaminação tóxica e áreas isoladas.</p>
+            </div>
+            <div class="bg-dossierLight border border-borderDark p-2.5 rounded md:col-span-2">
+              <strong class="text-white">Departamento de Defesa (Exército, Marinha, Fuzileiros, Força Aérea & SOCOM)</strong>
+              <p class="mt-1">Operadores de elite, inteligência militar, vigilância por satélite e poder de fogo pesado para ameaças que exigem contenção militar.</p>
+            </div>
+          </div>
+        </div>
+      `
+    };
+
+    function switchAppendixTab(tabKey) {
+      playSfx('type');
+      document.querySelectorAll('.app-tab').forEach(btn => {
+        btn.className = 'app-tab px-3 py-1.5 rounded bg-dossierLight text-gray-300 border border-borderDark';
+      });
+      const activeBtn = document.getElementById('appTabBtn_' + tabKey);
+      if (activeBtn) {
+        activeBtn.className = 'app-tab px-3 py-1.5 rounded bg-phosphor/20 text-phosphor border border-phosphor/50 font-bold';
+      }
+      const body = document.getElementById('appendixContentBody');
+      if (body) body.innerHTML = APPENDIX_SECTIONS[tabKey] || '';
+    }
+
+    // =========================================================================
+    // 11. ROSTER / JSON EXPORT & IMPORT
+    // =========================================================================
+    function openRosterModal() {
+      playSfx('type');
+      renderSavedAgentsList();
+      document.getElementById('rosterModal').classList.remove('hidden');
+    }
+
+    function renderSavedAgentsList() {
+      const list = document.getElementById('savedAgentsList');
+      list.innerHTML = savedAgents.map((ag, idx) => {
+        const isCurrent = ag.id === state.id;
+        return `
+          <div class="bg-black/70 border ${isCurrent ? 'border-phosphor' : 'border-borderDark'} rounded p-3 flex items-center justify-between gap-2 font-mono text-xs">
+            <div>
+              <div class="font-bold text-white flex items-center gap-2">
+                <span>${escapeHtml(ag.name || 'Sem Nome')} (${escapeHtml(ag.codename || '—')})</span>
+                ${isCurrent ? '<span class="text-[10px] px-1.5 py-0.5 bg-phosphor/20 text-phosphor rounded">ATIVO</span>' : ''}
+              </div>
+              <div class="text-[11px] text-gray-400">${escapeHtml(ag.profession || '—')} | SAN: ${ag.derived?.sanCurrent ?? 0} | PV: ${ag.derived?.hpCurrent ?? 0}/${ag.derived?.hpMax ?? 0}</div>
+            </div>
+            <div class="flex items-center gap-1.5">
+              ${!isCurrent ? `<button onclick="switchToAgent(${idx})" class="px-2.5 py-1 rounded bg-dossierLight hover:bg-phosphor/20 text-phosphor border border-phosphor/40">Abrir</button>` : ''}
+              ${savedAgents.length > 1 ? `<button onclick="deleteSavedAgent(${idx})" class="px-2 py-1 rounded bg-black hover:bg-crimson text-gray-400 hover:text-white border border-borderDark">Excluir</button>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function switchToAgent(idx) {
+      state = savedAgents[idx];
+      if (!state.adaptation) {
+        state.adaptation = { violence: [false, false, false], helplessness: [false, false, false] };
+      }
+      saveToStorage();
+      renderAll();
+      renderSavedAgentsList();
+      broadcastPresence();
+      playSfx('type');
+      showToast(`Dossiê de ${state.name} carregado.`, 'info');
+    }
+
+    function deleteSavedAgent(idx) {
+      const removed = savedAgents.splice(idx, 1)[0];
+      if (removed.id === state.id) {
+        state = savedAgents[0];
+      }
+      saveToStorage();
+      renderAll();
+      renderSavedAgentsList();
+      showToast('Dossiê removido.', 'warn');
+    }
+
+    function createNewBlankAgent() {
+      const blank = createDefaultAgent();
+      blank.name = 'Novo Agente #' + (savedAgents.length + 1);
+      blank.codename = 'RECRUTA_' + (savedAgents.length + 1);
+      state = blank;
+      savedAgents.unshift(blank);
+      saveToStorage();
+      renderAll();
+      renderSavedAgentsList();
+      broadcastPresence();
+      playSfx('stamp');
+      showToast('Novo dossiê criado.', 'info');
+    }
+
+    function exportAgentJSON() {
+      playSfx('type');
+      const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(state, null, 2));
+      const dl = document.createElement('a');
+      dl.setAttribute('href', dataStr);
+      const safeName = (state.codename || state.name || 'agente_dg').replace(/[^a-z0-9]/gi, '_').toLowerCase();
+      dl.setAttribute('download', `dossie_d112_${safeName}.json`);
+      document.body.appendChild(dl);
+      dl.click();
+      dl.remove();
+      showToast('Backup .JSON do Agente exportado.', 'info');
+    }
+
+    function importAgentJSON(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        try {
+          const parsed = JSON.parse(evt.target.result);
+          if (!parsed || !parsed.stats || !parsed.derived) {
+            throw new Error('Formato inválido');
+          }
+          parsed.id = 'agent_' + Date.now();
+          if (!parsed.adaptation) {
+            parsed.adaptation = { violence: [false, false, false], helplessness: [false, false, false] };
+          }
+          state = parsed;
+          savedAgents.unshift(parsed);
+          saveToStorage();
+          renderAll();
+          broadcastPresence();
+          playSfx('stamp');
+          showToast(`Dossiê de ${parsed.name} importado com sucesso!`, 'info');
+        } catch (err) {
+          showToast('Erro ao importar JSON: arquivo incompatível.', 'danger');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function closeModal(id) {
+      playSfx('type');
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // =========================================================================
+    // 12. INITIALIZATION ON WINDOW LOAD
+    // =========================================================================
+    window.onload = function() {
+      loadFromStorage();
+      initGeneratorControls();
+      renderAll();
+      joinCoopRoom(); // Auto-connects to room "Missão"
+
+      addChatEntry({
+        sender: 'SISTEMA DELTA GREEN',
+        type: 'system',
+        title: 'FORMULÁRIO D-112 ATIVO // SALA "MISSÃO"',
+        body: 'Terminal operacional pronto. Clique em qualquer <strong>Perícia</strong>, <strong>Atributo (x5%)</strong> ou <strong>Arma</strong> para rolar diretamente no canal.',
+        badge: 'info'
+      }, false);
+    };
+  </script>
+</body>
+</html>
